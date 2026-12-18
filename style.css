@@ -57,3 +57,28 @@ footer{padding:34px 0;border-top:1px solid var(--line);color:var(--muted)}
 .lightbox button{background:rgba(201,168,107,.15);border:1px solid var(--gold);color:var(--gold);width:48px;height:48px;border-radius:50%;font-size:26px;cursor:pointer}
 @media(max-width:860px){.hero-grid,.split{grid-template-columns:1fr}.cards,.gallery{grid-template-columns:1fr 1fr}.hero-media img{height:400px}.nav-links{display:none}}
 @media(max-width:540px){.cards,.gallery,.stats{grid-template-columns:1fr}.stats div{padding:14px}}
+
+/* NEGM identity refresh */
+body{font-family:'IBM Plex Sans Arabic',Tahoma,Arial,sans-serif}
+h1,h2,h3{font-family:'El Messiri','Amiri',serif;font-weight:700;letter-spacing:0}
+h1 .gold,.brand-text strong,.stats strong{font-family:'Cinzel','El Messiri',serif}
+.eyebrow{font-family:'El Messiri',serif;font-size:18px}
+.eyebrow::before{content:'✦ ';color:var(--gold)}
+.btn,.pill,.nav-links a{font-family:'IBM Plex Sans Arabic',sans-serif}
+.brand-logo{width:54px;height:54px;border-radius:14px;object-fit:cover;border:1px solid rgba(201,168,107,.55)}
+.hero-logo{border-radius:28px;outline-offset:10px;background:#0d0f14;padding:18px}
+.hero-logo img{height:auto;aspect-ratio:1;object-fit:contain;border-radius:20px}
+.hero-logo figcaption{font-family:'El Messiri',serif;letter-spacing:0}
+.corner{position:absolute;width:34px;height:34px;border-color:var(--gold);border-style:solid;z-index:2}
+.c1{top:-8px;inset-inline-start:-8px;border-width:2px 0 0 2px;border-start-start-radius:18px}
+.c2{top:-8px;inset-inline-end:-8px;border-width:2px 2px 0 0;border-start-end-radius:18px}
+.c3{bottom:-8px;inset-inline-start:-8px;border-width:0 0 2px 2px;border-end-start-radius:18px}
+.c4{bottom:-8px;inset-inline-end:-8px;border-width:0 2px 2px 0;border-end-end-radius:18px}
+.ornament{display:flex;align-items:center;gap:16px;max-width:1180px;margin:0 auto;padding:6px 24px;color:var(--gold)}
+.ornament span{flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(201,168,107,.65),transparent)}
+.ornament i{font-style:normal;font-size:20px}
+.section h2::after{content:'';display:block;width:92px;height:3px;margin-top:14px;border-radius:99px;background:linear-gradient(90deg,var(--gold),transparent)}
+html[dir=ltr] .section h2::after{background:linear-gradient(90deg,var(--gold),transparent)}
+.cards article{border-top:3px solid rgba(201,168,107,.55)}
+.lead,.body-text{line-height:2}
+@media(max-width:860px){.hero-logo img{height:auto}}
