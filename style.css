@@ -82,3 +82,14 @@ html[dir=ltr] .section h2::after{background:linear-gradient(90deg,var(--gold),tr
 .cards article{border-top:3px solid rgba(201,168,107,.55)}
 .lead,.body-text{line-height:2}
 @media(max-width:860px){.hero-logo img{height:auto}}
+
+/* NEGM logo option 2 — main identity */
+.brand-logo{border-radius:50%;object-fit:cover;background:#0a0a0a}
+.hero-logo{background:#0a0a0a;padding:10px}
+.hero-logo img{border-radius:22px}
+h1 .gold{letter-spacing:.16em;background:linear-gradient(120deg,#e8d2a0,#c9a86b 55%,#a37f42);-webkit-background-clip:text;background-clip:text;color:transparent}
+.name-ornament{display:flex;align-items:center;gap:14px;max-width:420px;margin:20px 0 4px;color:var(--gold)}
+.name-ornament span{flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(201,168,107,.8))}
+.name-ornament span:last-child{background:linear-gradient(90deg,rgba(201,168,107,.8),transparent)}
+.name-ornament i{font-style:normal;font-size:18px}
+.footer-in strong{font-family:'Cinzel','El Messiri',serif;letter-spacing:.14em;color:var(--gold)}
