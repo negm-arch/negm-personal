@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" role="img" aria-label="NEGM logo">
+<defs>
+<linearGradient id="g" gradientUnits="userSpaceOnUse" x1="80" y1="60" x2="560" y2="580"><stop offset="0" stop-color="#e8cf96"/><stop offset=".5" stop-color="#c9a86b"/><stop offset="1" stop-color="#8f6f38"/></linearGradient>
+<radialGradient id="bg" cx=".5" cy=".38" r=".75"><stop offset="0" stop-color="#242833"/><stop offset="1" stop-color="#0d0f14"/></radialGradient>
+</defs>
+<rect width="640" height="640" rx="56" fill="url(#bg)"/>
+<!-- eight-point star ornament ring -->
+<g fill="none" stroke="url(#g)" stroke-width="3" opacity=".9">
+<polygon points="320,58 382,132 474,96 462,196 558,220 488,292 558,364 462,388 474,488 382,452 320,526 258,452 166,488 178,388 82,364 152,292 82,220 178,196 166,96 258,132"/>
+<polygon points="320,92 368,150 442,122 432,202 506,222 452,278 506,334 432,354 442,434 368,406 320,464 272,406 198,434 208,354 134,334 188,278 134,222 208,202 198,122 272,150" opacity=".45"/>
+</g>
+<!-- arch -->
+<path d="M205 430 V300 Q205 180 320 150 Q435 180 435 300 V430" fill="none" stroke="url(#g)" stroke-width="10"/>
+<path d="M232 430 V308 Q232 205 320 180 Q408 205 408 308 V430" fill="none" stroke="url(#g)" stroke-width="3" opacity=".65"/>
+<!-- N as two columns + diagonal beam -->
+<g stroke="url(#g)" stroke-linecap="square">
+<path d="M258 405 V245" stroke-width="26"/>
+<path d="M382 405 V245" stroke-width="26"/>
+<path d="M258 252 L382 398" stroke-width="20"/>
+</g>
+<g fill="url(#g)"><rect x="228" y="420" width="184" height="10"/><rect x="246" y="442" width="148" height="6" opacity=".7"/></g>
+<!-- star -->
+<path d="M320 108 l10 24 24-10-10 24 24 10-24 10 10 24-24-10-10 24-10-24-24 10 10-24-24-10 24-10-10-24 24 10z" fill="url(#g)" transform="translate(0,-38) scale(.82) translate(70,20)"/>
+<text x="320" y="512" text-anchor="middle" font-family="Cinzel, Georgia, serif" font-size="54" font-weight="700" letter-spacing="16" fill="url(#g)">NEGM</text>
+<text x="320" y="552" text-anchor="middle" font-family="Georgia, serif" font-size="19" letter-spacing="6" fill="#d8cfb8">AHMED FARID · ARCHITECTURE</text>
+</svg>
