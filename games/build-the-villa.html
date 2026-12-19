@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>ابني الفيلا 🏗️ | ألعاب NEGM المعمارية</title>
+<meta name="description" content="لعبة ابني الفيلا من NEGM — صمّم فيلا العميل، رتّب الأوض صح، واكسب رضا العميل والنجوم.">
+<meta name="theme-color" content="#0f1116">
+<link rel="icon" href="../images/negm-emblem.jpg">
+<style>
+:root{
+  --bg:#0f1116; --bg2:#161a22; --card:#1b2029; --line:rgba(201,168,107,.28);
+  --gold:#c9a86b; --gold2:#e8cf9a; --ink:#ece7db; --muted:#a89f8d;
+  --good:#7bc47f; --bad:#e07856;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:
+    radial-gradient(900px 500px at 80% -10%, rgba(201,168,107,.14), transparent 60%),
+    radial-gradient(700px 420px at 10% 110%, rgba(201,168,107,.08), transparent 60%),
+    var(--bg);
+  color:var(--ink);
+  font-family:"Segoe UI",Tahoma,"Noto Kufi Arabic","IBM Plex Sans Arabic",sans-serif;
+  min-height:100dvh;
+}
+.wrap{max-width:760px;margin:0 auto;padding:14px 14px 110px}
+header.top{display:flex;align-items:center;gap:12px;padding:6px 2px 12px}
+header.top img{width:46px;height:46px;border-radius:50%;border:2px solid var(--gold);object-fit:cover}
+.brand{flex:1;line-height:1.15}
+.brand b{font-size:20px;letter-spacing:2px;color:var(--gold2)}
+.brand small{display:block;color:var(--muted);font-size:12px}
+.back{color:var(--gold2);text-decoration:none;border:1px solid var(--line);padding:8px 12px;border-radius:999px;font-size:13px;font-weight:700;background:rgba(201,168,107,.08)}
+h1{margin:4px 0 2px;font-size:30px;text-align:center}
+h1 .gold{color:var(--gold2)}
+.sub{text-align:center;color:var(--muted);margin:0 0 14px;font-size:14px}
+.levels{display:flex;gap:8px;justify-content:center;margin-bottom:12px;flex-wrap:wrap}
+.level-btn{
+  border:1px solid var(--line);background:var(--card);color:var(--ink);
+  padding:9px 14px;border-radius:999px;font-weight:800;font-size:14px;cursor:pointer;font-family:inherit;
+}
+.level-btn.active{background:linear-gradient(135deg,var(--gold),#a8843f);color:#171207;border-color:transparent}
+.level-btn.locked{opacity:.45}
+.level-btn .stars{color:var(--gold2);font-size:12px}
+.level-btn.active .stars{color:#171207}
+.client{
+  display:flex;gap:12px;align-items:flex-start;background:var(--card);
+  border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px;
+}
+.client .face{font-size:40px;line-height:1}
+.client b{color:var(--gold2)}
+.client p{margin:4px 0 0;line-height:1.7;font-size:15px}
+.meter-row{display:flex;align-items:center;gap:10px;margin:4px 2px 12px}
+.meter-row span{font-size:13px;font-weight:800;white-space:nowrap}
+.meter{flex:1;height:14px;background:#232936;border-radius:999px;overflow:hidden;border:1px solid var(--line)}
+.meter i{display:block;height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,#a8843f,var(--gold2));transition:width .35s ease}
+#scorePct{color:var(--gold2);min-width:44px;text-align:left}
+.plot-head{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:13px;margin:0 2px 6px}
+.plot-head b{color:var(--ink)}
+.compass{font-weight:800;color:var(--gold2)}
+.plot{
+  display:grid;gap:6px;background:
+    linear-gradient(rgba(201,168,107,.06) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(201,168,107,.06) 1px,transparent 1px),
+    var(--bg2);
+  background-size:26px 26px;
+  border:2px solid var(--line);border-radius:20px;padding:10px;
+}
+.cell{
+  aspect-ratio:1;border-radius:14px;border:1.5px dashed rgba(201,168,107,.35);
+  background:rgba(255,255,255,.02);display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:2px;cursor:pointer;user-select:none;text-align:center;padding:4px;min-height:56px;
+  transition:transform .12s ease,border-color .12s ease,background .12s ease;
+}
+.cell:active{transform:scale(.96)}
+.cell .ic{font-size:clamp(22px,7vw,34px);line-height:1}
+.cell .nm{font-size:clamp(10px,3vw,13px);font-weight:800;line-height:1.2}
+.cell.filled{border-style:solid;border-color:rgba(0,0,0,.25);color:#1c1608;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.cell.hint{border-color:var(--gold2);background:rgba(201,168,107,.14)}
+.cell.pop{animation:pop .25s ease}
+@keyframes pop{0%{transform:scale(.8)}60%{transform:scale(1.07)}100%{transform:scale(1)}}
+.how{color:var(--muted);font-size:13px;text-align:center;margin:10px 4px 4px;line-height:1.8}
+.palette-title{font-weight:900;margin:14px 2px 8px}
+.palette{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+.room{
+  border:2px solid transparent;border-radius:16px;padding:10px 6px;cursor:pointer;text-align:center;
+  color:#1c1608;font-family:inherit;user-select:none;transition:transform .12s ease,opacity .12s ease;
+}
+.room:active{transform:scale(.96)}
+.room .ic{font-size:26px;display:block;line-height:1.15}
+.room .nm{font-size:13px;font-weight:900}
+.room.selected{border-color:#fff;outline:3px solid var(--gold);transform:translateY(-3px)}
+.room.placed{opacity:.32;filter:grayscale(.5)}
+.wishes{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-top:16px}
+.wishes h3{margin:0 0 10px;font-size:16px;color:var(--gold2)}
+.wishes ul{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.wishes li{font-size:14px;color:var(--muted);display:flex;gap:8px;align-items:flex-start;line-height:1.6}
+.wishes li.done{color:var(--ink)}
+.wishes li .mark{flex:none;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-size:12px;margin-top:2px}
+.wishes li.done .mark{background:var(--good);border-color:var(--good);color:#0d1a0e;font-weight:900}
+.actions{
+  position:fixed;inset-inline:0;bottom:0;z-index:20;
+  background:rgba(15,17,22,.92);backdrop-filter:blur(12px);border-top:1px solid var(--line);
+}
+.actions-in{max-width:760px;margin:0 auto;padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;gap:8px}
+.btn{
+  flex:1;border:none;border-radius:14px;padding:14px 10px;font-size:16px;font-weight:900;cursor:pointer;font-family:inherit;
+}
+.btn-main{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#171207}
+.btn-main:disabled{opacity:.4}
+.btn-ghost{flex:0 0 auto;background:var(--card);color:var(--ink);border:1px solid var(--line);padding-inline:16px}
+.modal-bg{
+  position:fixed;inset:0;background:rgba(5,6,9,.78);backdrop-filter:blur(4px);z-index:40;
+  display:none;align-items:center;justify-content:center;padding:18px;
+}
+.modal-bg.show{display:flex}
+.modal{
+  background:var(--bg2);border:1.5px solid var(--gold);border-radius:24px;max-width:440px;width:100%;
+  padding:24px 20px;text-align:center;animation:pop .3s ease;max-height:88dvh;overflow:auto;
+}
+.modal .big-stars{font-size:46px;letter-spacing:6px;line-height:1.2}
+.modal h2{margin:6px 0 4px;font-size:24px}
+.modal .quote{color:var(--gold2);line-height:1.8;font-size:16px;margin:8px 0}
+.modal .breakdown{text-align:right;font-size:14px;line-height:1.9;color:var(--muted);margin:12px 0}
+.modal .breakdown b{color:var(--ink)}
+.modal .row{display:flex;gap:8px;margin-top:14px}
+.confetti{position:fixed;top:-12px;z-index:50;pointer-events:none;border-radius:3px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110dvh) rotate(720deg);opacity:.9}}
+footer{text-align:center;color:var(--muted);font-size:13px;margin-top:22px;line-height:1.9}
+footer b{color:var(--gold2);letter-spacing:2px}
+@media (min-width:640px){ h1{font-size:38px} .cell{min-height:84px} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <img src="../images/negm-emblem.jpg" alt="NEGM" onerror="this.style.display='none'">
+    <div class="brand"><b>NEGM ✦</b><small>ألعاب معمارية — أحمد فريد</small></div>
+    <a class="back" href="./">🎮 كل الألعاب</a>
+  </header>
+
+  <h1>🏗️ ابني <span class="gold">الفيلا</span></h1>
+  <p class="sub">العميل جايلك بأرض وحلم… رتّب الأوض زي معماري شاطر واكسب رضاه والنجوم ⭐</p>
+
+  <div class="levels" id="levels"></div>
+
+  <div class="client">
+    <div class="face" id="clientFace">🧔</div>
+    <div><b id="clientName">العميل</b><p id="clientText"></p></div>
+  </div>
+
+  <div class="meter-row">
+    <span>😍 رضا العميل</span>
+    <div class="meter"><i id="meterFill"></i></div>
+    <span id="scorePct">0%</span>
+  </div>
+
+  <div class="plot-head">
+    <span>📐 الأرض: <b id="plotSize"></b></span>
+    <span class="compass">⬆️ الشمال فوق</span>
+    <span id="placedCount"></span>
+  </div>
+  <div class="plot" id="plot"></div>
+  <p class="how">👆 اختار أوضة من تحت، وبعدين دوس على مكانها في الأرض.<br>دوس على أوضة محطوطة عشان تشيلها وتنقلها لمكان تاني.</p>
+
+  <div class="palette-title">🧱 الأوض المطلوبة</div>
+  <div class="palette" id="palette"></div>
+
+  <div class="wishes">
+    <h3>📋 طلبات العميل وشغل المعماري الشاطر</h3>
+    <ul id="wishes"></ul>
+  </div>
+
+  <footer>صُنعت بحب في <b>NEGM</b> ✦ أحمد فريد — عمارة الأزهر<br>المدخل من الشمال، والتراس يطل على الحديقة… زي فيلتنا بالظبط 😉</footer>
+</div>
+
+<div class="actions"><div class="actions-in">
+  <button class="btn btn-ghost" id="clearBtn" title="ابدأ من الأول">↺</button>
+  <button class="btn btn-ghost" id="randomBtn">🎲 وزّع عشوائي</button>
+  <button class="btn btn-main" id="submitBtn" disabled>سلّم للعميل 🤝</button>
+</div></div>
+
+<div class="modal-bg" id="modalBg">
+  <div class="modal">
+    <div class="big-stars" id="modalStars">⭐⭐⭐</div>
+    <h2 id="modalTitle"></h2>
+    <p class="quote" id="modalQuote"></p>
+    <div class="breakdown" id="modalBreakdown"></div>
+    <div class="row">
+      <button class="btn btn-ghost" id="improveBtn" style="flex:1">✏️ أظبطها أكتر</button>
+      <button class="btn btn-main" id="nextBtn">المستوى اللي بعده ⏭️</button>
+    </div>
+  </div>
+</div>
+
+<script>
+"use strict";
+const ROOMS = {
+  entrance:{name:"المدخل",        icon:"🚪", color:"#e8cf9a"},
+  living:  {name:"الريسبشن",      icon:"🛋️", color:"#f2c879"},
+  dining:  {name:"السفرة",        icon:"🍽️", color:"#f0b27a"},
+  kitchen: {name:"المطبخ",        icon:"🍳", color:"#e88f6a"},
+  master:  {name:"أوضة النوم الرئيسية", icon:"🛏️", color:"#b7a6e8"},
+  kids:    {name:"أوضة العيال",   icon:"🧸", color:"#9fd3e8"},
+  kids2:   {name:"أوضة العيال ٢", icon:"🎮", color:"#8fd0c2"},
+  bath:    {name:"الحمّام",       icon:"🛁", color:"#a8c8ec"},
+  guestbath:{name:"حمّام الضيوف", icon:"🚿", color:"#bcd6f2"},
+  office:  {name:"المكتب",        icon:"💼", color:"#d8c9a3"},
+  terrace: {name:"التراس",        icon:"🌅", color:"#f7dc8f"},
+  garden:  {name:"الحديقة",       icon:"🌳", color:"#9ed49a"},
+  pool:    {name:"حمّام السباحة", icon:"🏊", color:"#7fd4e8"}
+};
+const LEVELS = [
+  {
+    title:"فيلا العيلة الصغيرة", cols:4, rows:4,
+    face:"🧔", client:"أستاذ محمود",
+    text:"«يا باشمهندس، عايز فيلا صغيرة وحلوة ليا ولمراتي. المدخل من الشمال، وأقعد في التراس أبص على الحديقة وأشرب الشاي!»",
+    rooms:["entrance","living","kitchen","master","bath","terrace","garden"]
+  },
+  {
+    title:"فيلا الضيوف والعيال", cols:5, rows:4,
+    face:"👩", client:"مدام سارة",
+    text:"«عندنا ضيوف كل أسبوع وعيال بيجروا في كل حتة! عايزة خصوصية لأوض النوم، وحمّام ضيوف قريب من المدخل، والسفرة جنب المطبخ عشان الأكل يوصل سخن.»",
+    rooms:["entrance","living","dining","kitchen","master","kids","bath","guestbath","terrace","garden"]
+  },
+  {
+    title:"فيلا NEGM الفخمة", cols:5, rows:5,
+    face:"🕴️", client:"الحاج نجم الدين",
+    text:"«عايز فيلا فخمة تليق بيا: حمّام سباحة، مكتب أستقبل فيه شغلي من غير ما يدخلوا البيت، وجناح عائلي هادي بعيد عن الدوشة. ورّيني شطارتك يا هندسة!»",
+    rooms:["entrance","living","dining","kitchen","master","kids","kids2","bath","guestbath","office","terrace","garden","pool"]
+  }
+];
+/* قواعد التصميم: adj = جنب بعض، far = بعيد (مسافة)، notadj = مش جنب بعض */
+const RULES = [
+  {a:"entrance", b:"living",    type:"adj",    pts:10, label:"المدخل يفتح على الريسبشن على طول"},
+  {a:"living",   b:"dining",    type:"adj",    pts:8,  label:"الريسبشن جنب السفرة (منطقة ضيوف واحدة)"},
+  {a:"dining",   b:"kitchen",   type:"adj",    pts:8,  label:"السفرة جنب المطبخ، الأكل يوصل سخن"},
+  {a:"living",   b:"kitchen",   type:"adj",    pts:5,  label:"المطبخ قريب من الريسبشن للضيافة"},
+  {a:"living",   b:"terrace",   type:"adj",    pts:10, label:"الريسبشن يطل على التراس"},
+  {a:"terrace",  b:"garden",    type:"adj",    pts:10, label:"التراس يبص على الحديقة"},
+  {a:"terrace",  b:"pool",      type:"adj",    pts:10, label:"التراس جنب حمّام السباحة"},
+  {a:"garden",   b:"pool",      type:"adj",    pts:7,  label:"حمّام السباحة وسط الحديقة"},
+  {a:"master",   b:"bath",      type:"adj",    pts:10, label:"الحمّام جنب أوضة النوم الرئيسية"},
+  {a:"kids",     b:"bath",      type:"adj",    pts:6,  label:"الحمّام قريب من أوضة العيال"},
+  {a:"entrance", b:"guestbath", type:"adj",    pts:7,  label:"حمّام الضيوف قريب من المدخل"},
+  {a:"master",   b:"kids",      type:"adj",    pts:6,  label:"أوض النوم جنب بعض (جناح عائلي)"},
+  {a:"kids",     b:"kids2",     type:"adj",    pts:5,  label:"أوض العيال جنب بعض"},
+  {a:"entrance", b:"office",    type:"adj",    pts:7,  label:"المكتب قريب من المدخل، الشغل برّه البيت"},
+  {a:"master",   b:"entrance",  type:"far", d:3, pts:9, label:"أوضة النوم بعيدة عن المدخل (خصوصية)"},
+  {a:"kids",     b:"entrance",  type:"far", d:2, pts:5, label:"أوضة العيال بعيدة عن دوشة الضيوف"},
+  {a:"office",   b:"master",    type:"far", d:2, pts:5, label:"المكتب بعيد عن جناح النوم"},
+  {a:"kitchen",  b:"master",    type:"notadj", pts:5,  label:"المطبخ مش لازق في أوضة النوم (ريحة ودوشة)"},
+  {a:"kitchen",  b:"bath",      type:"notadj", pts:4,  label:"المطبخ مش جنب الحمّام"}
+];
+const EDGE_ROOMS = ["living","master","kids","kids2","terrace","garden","pool"];
+
+let levelIdx = 0;
+let grid = [];          // roomId أو null لكل خانة
+let selected = null;    // أوضة مختارة من الباليتة
+let best = {};
+try { best = JSON.parse(localStorage.getItem("negm-villa-best") || "{}"); } catch(e){ best = {}; }
+let unlocked = 0;
+try { unlocked = parseInt(localStorage.getItem("negm-villa-unlocked") || "0", 10) || 0; } catch(e){}
+unlocked = Math.min(unlocked, LEVELS.length - 1);
+
+const $ = id => document.getElementById(id);
+const level = () => LEVELS[levelIdx];
+const posOf = id => { const i = grid.indexOf(id); return i < 0 ? null : {x:i % level().cols, y:Math.floor(i / level().cols)}; };
+const dist = (p,q) => Math.abs(p.x-q.x) + Math.abs(p.y-q.y);
+const isEdge = p => p.x===0 || p.y===0 || p.x===level().cols-1 || p.y===level().rows-1;
+
+let audioCtx = null;
+function beep(freq){
+  try{
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+    o.frequency.value = freq || 660; o.type = "sine";
+    g.gain.setValueAtTime(.12, audioCtx.currentTime);
+    g.gain.exponentialRampToValueAtTime(.001, audioCtx.currentTime + .18);
+    o.connect(g).connect(audioCtx.destination); o.start(); o.stop(audioCtx.currentTime + .2);
+  }catch(e){}
+}
+
+function activeRules(){
+  const rooms = level().rooms;
+  return RULES.filter(r => rooms.includes(r.a) && rooms.includes(r.b));
+}
+function ruleOk(r){
+  const p = posOf(r.a), q = posOf(r.b);
+  if(!p || !q) return false;
+  const d = dist(p,q);
+  if(r.type === "adj") return d === 1;
+  if(r.type === "notadj") return d > 1;
+  if(r.type === "far") return d >= r.d;
+  return false;
+}
+function bonusList(){
+  const L = level(), out = [];
+  const ent = posOf("entrance");
+  out.push({label:"المدخل من الشمال (الصف اللي فوق)", pts:6, ok: !!ent && ent.y === 0});
+  if(L.rooms.includes("terrace")){
+    const t = posOf("terrace");
+    out.push({label:"التراس ناحية الجنوب (شمس حلوة)", pts:4, ok: !!t && t.y === L.rows - 1});
+  }
+  if(L.rooms.includes("pool")){
+    const t = posOf("pool");
+    out.push({label:"حمّام السباحة ناحية الجنوب (المية تدفى)", pts:4, ok: !!t && t.y === L.rows - 1});
+  }
+  const edgeRooms = EDGE_ROOMS.filter(id => L.rooms.includes(id));
+  const onEdge = edgeRooms.filter(id => { const p = posOf(id); return p && isEdge(p); }).length;
+  out.push({
+    label:"الأوض المهمة على الواجهة (إضاءة وتهوية) — " + onEdge + " من " + edgeRooms.length,
+    pts: edgeRooms.length * 2, earned: onEdge * 2,
+    ok: onEdge === edgeRooms.length
+  });
+  return out;
+}
+function score(){
+  let earned = 0, max = 0;
+  activeRules().forEach(r => { max += r.pts; if(ruleOk(r)) earned += r.pts; });
+  bonusList().forEach(b => { max += b.pts; earned += (b.earned !== undefined ? b.earned : (b.ok ? b.pts : 0)); });
+  return {earned, max, pct: max ? Math.round(earned / max * 100) : 0};
+}
+function starsFor(pct){ return pct >= 80 ? 3 : pct >= 60 ? 2 : pct >= 40 ? 1 : 0; }
+
+function renderLevels(){
+  $("levels").innerHTML = LEVELS.map((L,i) => {
+    const st = best[i] ? "⭐".repeat(best[i]) : "";
+    const lock = i > unlocked;
+    return `<button class="level-btn ${i===levelIdx?"active":""} ${lock?"locked":""}" data-level="${i}">
+      ${lock ? "🔒" : "🏠"} ${i+1}. ${L.title} ${st ? `<span class="stars">${st}</span>` : ""}
+    </button>`;
+  }).join("");
+  document.querySelectorAll("[data-level]").forEach(btn => {
+    btn.onclick = () => {
+      const i = parseInt(btn.dataset.level, 10);
+      if(i > unlocked){ beep(220); return; }
+      startLevel(i);
+    };
+  });
+}
+function render(){
+  const L = level();
+  $("clientFace").textContent = L.face;
+  $("clientName").textContent = L.client + " — " + L.title;
+  $("clientText").textContent = L.text;
+  $("plotSize").textContent = L.cols + " × " + L.rows;
+  const placed = grid.filter(Boolean).length;
+  $("placedCount").textContent = "اتحط " + placed + " من " + L.rooms.length + " أوضة";
+
+  const plot = $("plot");
+  plot.style.gridTemplateColumns = "repeat(" + L.cols + ",1fr)";
+  plot.innerHTML = grid.map((id,i) => {
+    if(id){
+      const r = ROOMS[id];
+      return `<div class="cell filled" data-cell="${i}" style="background:${r.color}">
+        <span class="ic">${r.icon}</span><span class="nm">${r.name}</span></div>`;
+    }
+    return `<div class="cell ${selected ? "hint" : ""}" data-cell="${i}"><span class="ic" style="opacity:.25">＋</span></div>`;
+  }).join("");
+  plot.querySelectorAll("[data-cell]").forEach(c => c.onclick = () => tapCell(parseInt(c.dataset.cell,10)));
+
+  $("palette").innerHTML = L.rooms.map(id => {
+    const r = ROOMS[id], isPlaced = grid.includes(id);
+    return `<button class="room ${selected===id?"selected":""} ${isPlaced?"placed":""}" data-room="${id}" style="background:${r.color}">
+      <span class="ic">${r.icon}</span><span class="nm">${r.name}${isPlaced ? " ✓" : ""}</span></button>`;
+  }).join("");
+  document.querySelectorAll("[data-room]").forEach(b => b.onclick = () => tapRoom(b.dataset.room));
+
+  const items = activeRules().map(r => ({label:r.label, ok:ruleOk(r)}))
+    .concat(bonusList().map(b => ({label:b.label, ok:b.ok})));
+  $("wishes").innerHTML = items.map(w =>
+    `<li class="${w.ok ? "done" : ""}"><span class="mark">${w.ok ? "✓" : ""}</span><span>${w.label}</span></li>`
+  ).join("");
+
+  const s = score();
+  $("meterFill").style.width = s.pct + "%";
+  $("scorePct").textContent = s.pct + "%";
+  $("submitBtn").disabled = placed < L.rooms.length;
+  $("submitBtn").textContent = placed < L.rooms.length
+    ? "حط كل الأوض الأول (" + placed + "/" + L.rooms.length + ")"
+    : "سلّم للعميل 🤝";
+  renderLevels();
+}
+function tapRoom(id){
+  if(grid.includes(id)){           // محطوطة؟ نشيلها ونختارها للنقل
+    grid[grid.indexOf(id)] = null;
+    selected = id; beep(520);
+  } else {
+    selected = (selected === id) ? null : id;
+    beep(selected ? 700 : 440);
+  }
+  render();
+}
+function tapCell(i){
+  if(selected){
+    const prev = grid.indexOf(selected);
+    if(prev >= 0) grid[prev] = null;
+    grid[i] = selected;            // لو الخانة مشغولة، اللي فيها يرجع الباليتة
+    selected = null; beep(880);
+    render();
+    const cell = document.querySelector(`[data-cell="${i}"]`);
+    if(cell) cell.classList.add("pop");
+    if(grid.filter(Boolean).length === level().rooms.length) beep(1180);
+  } else if(grid[i]){
+    selected = grid[i]; grid[i] = null; beep(520); render();
+  }
+}
+function startLevel(i){
+  levelIdx = i;
+  grid = new Array(level().cols * level().rows).fill(null);
+  selected = null;
+  $("modalBg").classList.remove("show");
+  render();
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+$("clearBtn").onclick = () => { startLevel(levelIdx); beep(440); };
+$("randomBtn").onclick = () => {
+  const L = level();
+  grid = new Array(L.cols * L.rows).fill(null);
+  const spots = grid.map((_,i) => i).sort(() => Math.random() - .5);
+  L.rooms.forEach((id,k) => grid[spots[k]] = id);
+  selected = null; beep(760); render();
+};
+$("improveBtn").onclick = () => $("modalBg").classList.remove("show");
+$("nextBtn").onclick = () => {
+  if(levelIdx < LEVELS.length - 1) startLevel(levelIdx + 1);
+  else $("modalBg").classList.remove("show");
+};
+function confetti(){
+  const colors = ["#c9a86b","#e8cf9a","#7bc47f","#7fd4e8","#f2c879"];
+  for(let i=0;i<70;i++){
+    const d = document.createElement("div");
+    d.className = "confetti";
+    const size = 6 + Math.random()*8;
+    d.style.cssText = `left:${Math.random()*100}vw;width:${size}px;height:${size*0.5}px;` +
+      `background:${colors[i%colors.length]};animation-duration:${1.6+Math.random()*1.6}s;animation-delay:${Math.random()*.4}s`;
+    document.body.appendChild(d);
+    setTimeout(() => d.remove(), 3800);
+  }
+}
+$("submitBtn").onclick = () => {
+  const s = score(), stars = starsFor(s.pct);
+  if(stars > (best[levelIdx] || 0)){
+    best[levelIdx] = stars;
+    try{ localStorage.setItem("negm-villa-best", JSON.stringify(best)); }catch(e){}
+  }
+  if(stars >= 1 && levelIdx === unlocked && unlocked < LEVELS.length - 1){
+    unlocked++;
+    try{ localStorage.setItem("negm-villa-unlocked", String(unlocked)); }catch(e){}
+  }
+  const quotes = [
+    "«إيه ده يا هندسة؟! الأوض متلخبطة… راجع طلباتي وظبطها، أنا واثق فيك.» 😅",
+    "«حلوة بس ناقصها شوية ظبط… قربت يا باشمهندس!» 🙂",
+    "«الله ينور عليك! فيلا تشرح القلب، بس لسه فيه لمسة أخيرة.» 😍",
+    "«عظمة على عظمة يا هندسة!! دي فيلا الأحلام، هبنيها زي ما هي!» 🤩🏆"
+  ];
+  $("modalStars").textContent = stars ? "⭐".repeat(stars) + "☆".repeat(3-stars) : "☆☆☆";
+  $("modalTitle").textContent = "رضا العميل " + s.pct + "%";
+  $("modalQuote").textContent = level().face + " " + level().client + ": " + quotes[stars];
+  const done = [], missed = [];
+  activeRules().forEach(r => (ruleOk(r) ? done : missed).push(r.label));
+  bonusList().forEach(b => (b.ok ? done : missed).push(b.label));
+  $("modalBreakdown").innerHTML =
+    (done.length ? "<b>✅ اللي عجب العميل:</b><br>" + done.slice(0,5).map(x=>"• "+x).join("<br>") + "<br>" : "") +
+    (missed.length ? "<b>🔧 لو ظبطت دول هتكسب أكتر:</b><br>" + missed.slice(0,4).map(x=>"• "+x).join("<br>") : "<b>🏆 كل الطلبات اتنفذت بالحرف!</b>");
+  $("nextBtn").textContent = levelIdx < LEVELS.length - 1
+    ? (stars >= 1 ? "المستوى اللي بعده ⏭️" : "🔒 اكسب نجمة عشان تفتح اللي بعده")
+    : "🏆 خلصت كل المستويات!";
+  $("nextBtn").disabled = stars < 1 && levelIdx < LEVELS.length - 1;
+  $("modalBg").classList.add("show");
+  if(stars >= 2){ confetti(); beep(990); setTimeout(()=>beep(1320),180); }
+  else beep(stars === 1 ? 760 : 300);
+  renderLevels();
+};
+startLevel(0);
+</script>
+</body>
+</html>
