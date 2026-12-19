@@ -1,153 +1,78 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NEGM — Ahmed Farid | Architecture Portfolio</title>
-<meta name="description" content="NEGM — Ahmed Farid, architecture student at Al-Azhar University. Portfolio, NEGM ARCHIVE bot, comic page and projects.">
-<meta property="og:title" content="NEGM — Ahmed Farid">
-<meta property="og:description" content="Architecture portfolio — parametric, modern, distinctive.">
-<meta property="og:type" content="website">
-<meta name="theme-color" content="#0f1116">
-<link rel="icon" href="images/negm-emblem.jpg">
-<meta property="og:image" content="images/negm-logo-main.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cinzel:wght@600;700&family=El+Messiri:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
-</head>
-<body>
-<header class="nav"><div class="wrap nav-in">
-<a class="brand" href="#home"><img class="brand-logo" src="images/negm-emblem.jpg" alt="NEGM"><span class="brand-text"><strong>NEGM</strong><small data-ar="أحمد فريد — عمارة الأزهر" data-en="Ahmed Farid — Al-Azhar Architecture">أحمد فريد — عمارة الأزهر</small></span></a>
-<nav class="nav-links">
-<a href="#about" data-ar="عني" data-en="About">عني</a>
-<a href="#projects" data-ar="مشاريعي" data-en="Projects">مشاريعي</a>
-<a href="#bot" data-ar="البوت" data-en="Bot">البوت</a>
-<a href="#page" data-ar="الصفحة" data-en="Page">الصفحة</a>
-<a href="#gallery" data-ar="المعرض" data-en="Gallery">المعرض</a>
-<a href="games/" data-ar="🎮 الألعاب" data-en="🎮 Games">🎮 الألعاب</a>
-<a href="#contact" data-ar="تواصل" data-en="Contact">تواصل</a>
-</nav>
-<button class="pill" id="langToggle" type="button">EN</button>
-<button class="pill" id="themeToggle" type="button" aria-pressed="true">☀️ <span data-ar="النهاري" data-en="Light">النهاري</span></button>
-</div></header>
-
-<main id="home">
-<section class="hero"><div class="wrap hero-grid">
-<div>
-<p class="eyebrow" data-ar="هندسة العمارة — جامعة الأزهر" data-en="Architecture Engineering — Al-Azhar University">هندسة العمارة — جامعة الأزهر</p>
-<h1><span data-ar="أحمد فريد" data-en="Ahmed Farid">أحمد فريد</span><br><span class="gold">NEGM</span></h1>
-<div class="name-ornament" aria-hidden="true"><span></span><i>✦</i><span></span></div>
-<p class="lead" data-ar="أصمّم بفكر بارامتري حديث، وأبني أدوات رقمية تخدم طلبة العمارة." data-en="I design with a modern parametric mindset and build digital tools for architecture students.">أصمّم بفكر بارامتري حديث، وأبني أدوات رقمية تخدم طلبة العمارة.</p>
-<div class="actions">
-<a class="btn btn-gold" href="#projects" data-ar="شاهد مشاريعي" data-en="See my projects">شاهد مشاريعي</a>
-<a class="btn btn-outline" href="https://t.me/data1st_bot" target="_blank" rel="noopener" data-ar="جرّب البوت" data-en="Try the bot">جرّب البوت</a>
-</div>
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NEGM — أحمد فريد خليل | السيرة الذاتية</title><meta name="description" content="السيرة الذاتية التفاعلية لأحمد فريد خليل NEGM — طالب عمارة، ليدر الدفعة، مؤسس NEGM ARCHIVE">
+<link rel="icon" href="images/negm-emblem.jpg"><meta property="og:image" content="images/negm-logo-main.jpg">
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Cinzel:wght@700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#07090f;color:#f3ead2;font-family:'IBM Plex Sans Arabic',sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;background:radial-gradient(600px 300px at 80% 0,rgba(212,175,55,.22),transparent),radial-gradient(500px 300px at 10% 90%,rgba(212,175,55,.12),transparent);pointer-events:none}
+.wrap{max-width:1080px;margin:auto;padding:0 20px;position:relative}
+header{position:sticky;top:0;z-index:9;background:rgba(7,9,15,.85);backdrop-filter:blur(12px);border-bottom:1px solid #d4af3744}
+.nav{display:flex;align-items:center;gap:14px;padding:10px 0}.nav img{width:44px;height:44px;border-radius:50%;border:2px solid #d4af37}
+.nav b{font-family:Cinzel;color:#e9c46a;letter-spacing:3px}.nav nav{margin-inline-start:auto;display:flex;gap:12px;flex-wrap:wrap;font-size:14px}.nav a{color:#f3ead2;text-decoration:none;font-weight:600}
+.hero{text-align:center;padding:56px 0 30px}.hero img.logo{width:min(340px,80vw);border-radius:24px;border:1px solid #d4af3766;box-shadow:0 0 60px #d4af3744;animation:float 5s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-10px)}}
+h1{font-family:'El Messiri';font-size:clamp(36px,7vw,64px);margin:18px 0 4px;background:linear-gradient(90deg,#fff3c4,#d4af37,#fff3c4);background-size:200%;-webkit-background-clip:text;color:transparent;animation:shine 4s linear infinite}
+@keyframes shine{to{background-position:200%}}
+.role{color:#e9c46a;font-size:20px}.lead{max-width:760px;margin:16px auto;line-height:2;color:#e8dfc8}
+.btn{display:inline-block;margin:6px;padding:12px 24px;border-radius:999px;background:linear-gradient(135deg,#e9c46a,#b8860b);color:#111;font-weight:700;text-decoration:none;transition:.3s}.btn:hover{transform:translateY(-3px);box-shadow:0 12px 30px #d4af3755}
+.btn.o{background:transparent;color:#e9c46a;border:1px solid #d4af37}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:34px 0}
+.stat,.card{background:linear-gradient(160deg,#121722,#0b0e16);border:1px solid #d4af3744;border-radius:18px;padding:20px;transition:.35s}
+.stat:hover,.card:hover{transform:translateY(-6px);border-color:#d4af37;box-shadow:0 18px 40px #0009}
+.stat b{font-size:34px;color:#e9c46a;display:block}
+section{padding:38px 0}.eyebrow{color:#d4af37;letter-spacing:2px}h2{font-family:'El Messiri';font-size:34px;margin:6px 0 18px}
+h2:after{content:"";display:block;width:70px;height:3px;background:#d4af37;margin-top:8px;border-radius:3px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}.card p{line-height:1.9;color:#ddd2b8}.card a{color:#e9c46a;font-weight:700;word-break:break-all}
+.skill{margin:14px 0}.bar{height:9px;background:#ffffff1c;border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#b8860b,#ffe9a3);transition:width 1.4s}
+.reveal{opacity:0;transform:translateY(28px);transition:.8s}.reveal.on{opacity:1;transform:none}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}.gallery img{width:100%;height:190px;object-fit:cover;border-radius:14px;border:1px solid #d4af3744;transition:.4s}.gallery img:hover{transform:scale(1.04)}
+footer{text-align:center;padding:34px;color:#cbbd93;border-top:1px solid #d4af3733}
+.orn{text-align:center;color:#d4af37;font-size:22px}
+</style></head><body>
+<header><div class="wrap nav"><img src="images/negm-emblem.jpg" alt="NEGM"><b>NEGM</b><nav><a href="#cv">السيرة الذاتية</a><a href="#skills">المهارات</a><a href="#works">أعمالي</a><a href="#gallery">لوحاتي</a></nav></div></header>
+<main class="wrap">
+<div class="hero"><img class="logo" src="images/negm-logo-main.jpg" alt="شعار NEGM">
+<h1>أحمد فريد خليل</h1><div class="orn">— ✦ —</div><p class="role">طالب هندسة عمارة · ليدر الدفعة · مؤسس NEGM ARCHIVE</p>
+<p class="lead">طالب بقسم هندسة العمارة بكلية الهندسة، جامعة الأزهر. أبني أدوات رقمية تخدم طالب العمارة، وأنتج محتوى بصرياً، وأشارك في تنظيم معرض القسم. فلسفتي: الأداة تخدم الطالب ولا تحل محل الكلية.</p>
+<a class="btn" href="#works">شاهد أعمالي بلينكاتها</a><a class="btn o" href="https://t.me/data1st_bot" target="_blank">جرّب البوت</a>
 <div class="stats">
-<div><strong>9,300+</strong><span data-ar="سطر كود" data-en="lines of code">سطر كود</span></div>
-<div><strong>4</strong><span data-ar="فرق في الأرشيف" data-en="cohorts served">فرق في الأرشيف</span></div>
-<div><strong data-ar="24 ساعة" data-en="24 hours">24 ساعة</strong><span data-ar="وصول للأرشيف" data-en="archive access">وصول للأرشيف</span></div>
-</div>
-</div>
-<figure class="hero-media hero-logo"><span class="corner c1"></span><span class="corner c2"></span><span class="corner c3"></span><span class="corner c4"></span><img src="images/negm-logo-main.jpg" alt="شعار NEGM — أحمد فريد"></figure>
+<div class="stat"><b data-n="9300">0</b>+ سطر برمجي بنيته بالكامل</div>
+<div class="stat"><b data-n="4">0</b>فرق يغطيها البوت بنين وبنات</div>
+<div class="stat"><b>24 ساعة</b>تشغيل ومتابعة</div>
+<div class="stat"><b data-n="30000">0</b>+ مشاهدة في أربعة أيام</div>
+</div></div>
+
+<section id="cv" class="reveal"><p class="eyebrow">السيرة الذاتية</p><h2>مساراتي الثلاثة</h2><div class="grid">
+<article class="card"><h3>١ · بناء منصة NEGM</h3><p>حددت احتياج طالب العمارة وبنيت NEGM ARCHIVE من الفكرة إلى التشغيل: مواد وملفات وامتحانات للفرق الأربع، سوق أدوات، روابط رسمية، ومساعد ذكاء اصطناعي يعلّم الطالب بدلاً من أن يحل عنه.</p></article>
+<article class="card"><h3>٢ · تطوير الويب والتطبيقات</h3><p>مواقع وتطبيقات من الصفر بالكود: عربي/إنجليزي RTL/LTR، وضع ليلي، بحث وفلترة، SEO وتوثيق Google، وتطبيق عام بأدوات معمارية ولعبة تفاعلية.</p></article>
+<article class="card"><h3>٣ · المحتوى والتسويق</h3><p>منظومة أربعة وكلاء ذكاء اصطناعي تحت إدارتي — اثنان للسوشيال ميديا واثنان للتطوير والبحث — ومحتوى بصري تجاوز 30 ألف مشاهدة في أربعة أيام.</p></article>
+<article class="card"><h3>المعرض والقيادة</h3><p>ليدر الدفعة والمسؤول عنها، تنسيق مع الفرق الأكبر، وترتيب ماكيتات المعرض وتوزيعها بإشراف مباشر من د. وليد.</p></article>
 </div></section>
 
-<div class="ornament" aria-hidden="true"><span></span><i>✦</i><span></span></div>
-<section class="section" id="about"><div class="wrap">
-<p class="eyebrow" data-ar="عني" data-en="About">عني</p>
-<h2 data-ar="عمارة بالتصميم، وتأثير بالأدوات" data-en="Architecture by design, impact by tools">عمارة بالتصميم، وتأثير بالأدوات</h2>
-<p class="body-text" data-ar="أحمد فريد، طالب بالفرقة الأولى في قسم هندسة العمارة بجامعة الأزهر، وليدر الدفعة. أجمع بين التصميم البارامتري وبناء أدوات رقمية عملية لطلبة العمارة." data-en="Ahmed Farid, first-year Architecture Engineering student at Al-Azhar University and cohort leader. I combine parametric design with practical digital tools for architecture students.">أحمد فريد، طالب بالفرقة الأولى في قسم هندسة العمارة بجامعة الأزهر، وليدر الدفعة. أجمع بين التصميم البارامتري وبناء أدوات رقمية عملية لطلبة العمارة.</p>
-<div class="cards">
-<article><h3 data-ar="تصميم معماري" data-en="Architectural design">تصميم معماري</h3><p data-ar="فيلا على شكل L: جناح للضيوف وآخر للعائلة، وكل الفراغات تطل على الحديقة والمسبح." data-en="An L-shaped villa: guest and family wings, every space facing garden and pool.">فيلا على شكل L: جناح للضيوف وآخر للعائلة، وكل الفراغات تطل على الحديقة والمسبح.</p></article>
-<article><h3 data-ar="برمجة وبناء مواقع" data-en="Programming & web">برمجة وبناء مواقع</h3><p data-ar="بوت تيليجرام ومواقع مكتوبة بالكود: عربي وإنجليزي، وضع ليلي، بحث وفلترة." data-en="A Telegram bot and code-built websites: Arabic/English, dark mode, search and filters.">بوت تيليجرام ومواقع مكتوبة بالكود: عربي وإنجليزي، وضع ليلي، بحث وفلترة.</p></article>
-<article><h3 data-ar="محتوى وتسويق" data-en="Content & marketing">محتوى وتسويق</h3><p data-ar="ريلز كوميدية يومية عن العميل والمهندس، من الفكرة حتى النشر." data-en="Daily comedy Reels about clients and engineers, from idea to publishing.">ريلز كوميدية يومية عن العميل والمهندس، من الفكرة حتى النشر.</p></article>
-</div></div></section>
+<section id="skills" class="reveal"><p class="eyebrow">المهارات</p><h2>نقاط قوتي</h2>
+<div class="skill">برمجة Python وبناء الأنظمة<div class="bar"><i data-w="92"></i></div></div>
+<div class="skill">وكلاء ذكاء اصطناعي وأتمتة<div class="bar"><i data-w="90"></i></div></div>
+<div class="skill">قيادة فرق طلابية<div class="bar"><i data-w="92"></i></div></div>
+<div class="skill">تطوير مواقع HTML/CSS/JS<div class="bar"><i data-w="88"></i></div></div>
+<div class="skill">إنتاج فيديو ومحتوى بصري<div class="bar"><i data-w="88"></i></div></div>
+<div class="skill">تسويق رقمي<div class="bar"><i data-w="86"></i></div></div>
+<p class="lead">صاحب فكرة لم يسبقني إليها أحد: أول طالب يبني بوتاً متكاملاً لخدمة قسم العمارة، وأبني الأداة وأوصلها للناس.</p></section>
 
-<section class="section alt" id="projects"><div class="wrap">
-<p class="eyebrow" data-ar="مشاريعي" data-en="Projects">مشاريعي</p>
-<h2 data-ar="ثلاثة مشاريع، هدف واحد" data-en="Three projects, one goal">ثلاثة مشاريع، هدف واحد</h2>
-<div class="cards">
-<article><img src="images/gallery-1.jpg" alt=""><h3 data-ar="فيلا بارامترية" data-en="Parametric villa">فيلا بارامترية</h3><p data-ar="جناح زجاجي مثمّن في قلب التصميم، وجدران منحنية تحتضن الحديقة والمسبح." data-en="An octagonal glass pavilion at the heart, curved walls embracing garden and pool.">جناح زجاجي مثمّن في قلب التصميم، وجدران منحنية تحتضن الحديقة والمسبح.</p></article>
-<article><img src="images/gallery-5.jpg" alt=""><h3 data-ar="لوحات ومساقط" data-en="Boards & plans">لوحات ومساقط</h3><p data-ar="تحويلات مكعب بالقص والتشكيل، وقطاعات إنشائية مرسومة بمقياس." data-en="Cube cut-and-shape studies and scaled construction sections.">تحويلات مكعب بالقص والتشكيل، وقطاعات إنشائية مرسومة بمقياس.</p></article>
-<article><img src="images/gallery-9.jpg" alt=""><h3 data-ar="موقع تجريبي للقسم" data-en="Experimental dept. site">موقع تجريبي للقسم</h3><p data-ar="نموذج شخصي تجريبي بالكود، وليس موقعًا رسميًا للقسم." data-en="A personal experimental code model — not an official department site.">نموذج شخصي تجريبي بالكود، وليس موقعًا رسميًا للقسم.</p><a class="link" href="https://negm-arch.github.io/" target="_blank" rel="noopener">negm-arch.github.io</a></article>
-</div></div></section>
-
-<div class="ornament" aria-hidden="true"><span></span><i>✦</i><span></span></div>
-<section class="section" id="bot"><div class="wrap split">
-<img class="bot-logo" src="images/bot-logo.jpg" alt="NEGM ARCHIVE">
-<div>
-<p class="eyebrow">NEGM ARCHIVE</p>
-<h2 data-ar="البوت الوحيد اللي مصمم يخليك تتعلم، مش تعتمد عليه" data-en="The bot designed to make you learn, not depend on it">البوت الوحيد اللي مصمم يخليك تتعلم، مش تعتمد عليه</h2>
-<p class="body-text" data-ar="ملفات وامتحانات منظمة للفرق الأربع، بنين وبنات، مع سوق أدوات وروابط رسمية ومساعد ذكاء اصطناعي." data-en="Organised files and exams for all four years, boys and girls, plus a tools marketplace, official links and an AI assistant.">ملفات وامتحانات منظمة للفرق الأربع، بنين وبنات، مع سوق أدوات وروابط رسمية ومساعد ذكاء اصطناعي.</p>
-<div class="actions">
-<a class="btn btn-gold" href="https://t.me/data1st_bot" target="_blank" rel="noopener" data-ar="افتح البوت" data-en="Open the bot">افتح البوت</a>
-<a class="btn btn-outline" href="https://t.me/arch_azhar" target="_blank" rel="noopener" data-ar="قناة الإعلانات" data-en="Announcements channel">قناة الإعلانات</a>
-</div></div></div></section>
-
-<section class="section alt" id="page"><div class="wrap">
-<p class="eyebrow" data-ar="الصفحة" data-en="Page">الصفحة</p>
-<h2 data-ar="مهندس تحت الإنشاء — كوميكس" data-en="Engineer Under Construction — Comics">مهندس تحت الإنشاء — كوميكس</h2>
-<p class="body-text" data-ar="ريلز يومية عن طلبات العميل المستحيلة، وكوميكس «الرسمة اللي صحيت»." data-en="Daily Reels about impossible client requests, and the comic “The Drawing That Woke Up”.">ريلز يومية عن طلبات العميل المستحيلة، وكوميكس «الرسمة اللي صحيت».</p>
-<div class="stats">
-<div><strong>12,815</strong><span data-ar="مشاهدة أعلى ريل" data-en="top Reel views">مشاهدة أعلى ريل</span></div>
-<div><strong>2+1+1</strong><span data-ar="ريلز وبوست وستوري يوميًا" data-en="Reels, post & story daily">ريلز وبوست وستوري يوميًا</span></div>
-<div><strong>71K</strong><span data-ar="هدف المتابعين" data-en="follower goal">هدف المتابعين</span></div>
-</div></div></section>
-
-<div class="ornament" aria-hidden="true"><span></span><i>✦</i><span></span></div>
-<section class="section" id="gallery"><div class="wrap">
-<p class="eyebrow" data-ar="المعرض" data-en="Gallery">المعرض</p>
-<h2 data-ar="لوحات مختارة" data-en="Selected boards">لوحات مختارة</h2>
-<div class="gallery" id="galleryGrid"></div>
+<section id="works" class="reveal"><p class="eyebrow">أعمالي</p><h2>كل عمل بلينكه المباشر</h2><div class="grid">
+<article class="card"><h3>🤖 NEGM ARCHIVE — البوت</h3><p>أرشيف عمارة الأزهر للفرق الأربع.</p><a href="https://t.me/data1st_bot" target="_blank">t.me/data1st_bot</a></article>
+<article class="card"><h3>📢 قناة إعلانات عمارة</h3><p>إعلانات قسم هندسة العمارة.</p><a href="https://t.me/arch_azhar" target="_blank">t.me/arch_azhar</a></article>
+<article class="card"><h3>✦ تطبيق NEGM العام</h3><p>تطبيق عام بهوية فاخرة وأدوات معمارية: تقسيم لوحة، حاسبة سلم، 284 لوناً.</p><a href="https://negm-arch.github.io/negm-general/" target="_blank">negm-arch.github.io/negm-general</a></article>
+<article class="card"><h3>🎮 لعبة ابني الفيلا</h3><p>لعبة معمارية تفاعلية بتقييم ورضا عميل.</p><a href="games/build-the-villa.html">العب الآن</a></article>
+<article class="card"><h3>🏛️ نموذج موقع تجريبي</h3><p>نموذج شخصي تجريبي بالكود، ليس موقعاً رسمياً للقسم ولم يحصل على اعتماد رئاسة القسم.</p><a href="https://negm-arch.github.io/" target="_blank">negm-arch.github.io</a></article>
+<article class="card"><h3>🎬 مهندس تحت الإنشاء</h3><p>صفحة كوميكس وريلز يومية عن العميل والمهندس.</p><a href="https://www.facebook.com/profile.php?id=61597070354867" target="_blank">صفحة فيسبوك</a></article>
 </div></section>
 
-<section class="section alt" id="contact"><div class="wrap">
-<p class="eyebrow" data-ar="تواصل" data-en="Contact">تواصل</p>
-<h2 data-ar="ابدأ المحادثة" data-en="Start the conversation">ابدأ المحادثة</h2>
-<form id="contactForm">
-<input required name="name" data-ph-ar="اسمك" data-ph-en="Your name" placeholder="اسمك">
-<input required type="email" name="email" data-ph-ar="بريدك" data-ph-en="Your email" placeholder="بريدك">
-<textarea required name="msg" rows="4" data-ph-ar="رسالتك" data-ph-en="Your message" placeholder="رسالتك"></textarea>
-<button class="btn btn-gold" type="submit" data-ar="ابعت" data-en="Send">ابعت</button>
-<p id="formNote" role="status"></p>
-</form>
-<div class="actions">
-<a class="btn btn-outline" href="https://t.me/data1st_bot" target="_blank" rel="noopener">Telegram Bot</a>
-<a class="btn btn-outline" href="https://t.me/arch_azhar" target="_blank" rel="noopener">Telegram Channel</a>
-<a class="btn btn-outline" href="https://negm-arch.github.io/" target="_blank" rel="noopener" data-ar="الموقع التجريبي" data-en="Experimental site">الموقع التجريبي</a>
-</div>
-</div></section>
+<section id="gallery" class="reveal"><p class="eyebrow">لوحاتي</p><h2>لوحات مختارة</h2><div class="gallery" id="g"></div></section>
 </main>
-<footer><div class="wrap footer-in"><strong>NEGM Ahmed Farid</strong><span data-ar="الموقع الشخصي لأحمد فريد" data-en="Personal site of Ahmed Farid">الموقع الشخصي لأحمد فريد</span></div></footer>
-
-<div class="lightbox" id="lightbox" hidden><button id="lbClose" aria-label="Close">×</button><button id="lbPrev" aria-label="Previous">‹</button><img id="lbImg" alt=""><button id="lbNext" aria-label="Next">›</button></div>
-
+<footer><b style="color:#e9c46a">NEGM ✦ أحمد فريد خليل</b><br>هندسة العمارة — جامعة الأزهر · الهدف: فريق الكلية — محتوى، أنظمة، ومعرض</footer>
 <script>
-const gallery=document.getElementById('galleryGrid');
-for(let i=1;i<=9;i++){const f=document.createElement('figure');f.innerHTML=`<img loading="lazy" src="images/gallery-${i}.jpg" alt="Board ${i}"><figcaption>NEGM · ${i}</figcaption>`;f.onclick=()=>openLb(i-1);gallery.appendChild(f)}
-let idx=0;const lb=document.getElementById('lightbox'),lbImg=document.getElementById('lbImg');
-function openLb(i){idx=i;lbImg.src=`images/gallery-${i+1}.jpg`;lb.hidden=false}
-document.getElementById('lbClose').onclick=()=>lb.hidden=true;
-document.getElementById('lbNext').onclick=()=>openLb((idx+1)%9);
-document.getElementById('lbPrev').onclick=()=>openLb((idx+8)%9);
-lb.addEventListener('click',e=>{if(e.target===lb)lb.hidden=true});
-
-let lang=localStorage.negmLang||'ar';
-function applyLang(){
- document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
- document.querySelectorAll('[data-ar]').forEach(el=>el.textContent=el.dataset[lang]);
- document.querySelectorAll('[data-ph-ar]').forEach(el=>el.placeholder=lang==='ar'?el.dataset.phAr:el.dataset.phEn);
- document.getElementById('langToggle').textContent=lang==='ar'?'EN':'عربي';
- localStorage.negmLang=lang;
-}
-document.getElementById('langToggle').onclick=()=>{lang=lang==='ar'?'en':'ar';applyLang()};
-
-let light=localStorage.negmTheme==='light';
-function applyTheme(){document.body.classList.toggle('light',light);document.getElementById('themeToggle').setAttribute('aria-pressed',!light);localStorage.negmTheme=light?'light':'dark'}
-document.getElementById('themeToggle').onclick=()=>{light=!light;applyTheme()};
-
-document.getElementById('contactForm').addEventListener('submit',e=>{e.preventDefault();document.getElementById('formNote').textContent=lang==='ar'?'وصلت رسالتك تجريبيًا، ابدأ المحادثة على تيليجرام أسرع.':'Received (demo) — Telegram is faster.';e.target.reset()});
-applyLang();applyTheme();
-</script>
-</body>
-</html>
+for(let i=1;i<=9;i++)g.innerHTML+=`<img loading="lazy" src="images/gallery-${i}.jpg" alt="لوحة ${i}">`;
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');e.target.querySelectorAll('.bar i').forEach(b=>b.style.width=b.dataset.w+'%')}}),{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+document.querySelectorAll('[data-n]').forEach(el=>{let t=+el.dataset.n,c=0,s=t/60;let iv=setInterval(()=>{c+=s;if(c>=t){c=t;clearInterval(iv)}el.textContent=Math.floor(c).toLocaleString('en')},25)});
+</script></body></html>
