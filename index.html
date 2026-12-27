@@ -146,4 +146,22 @@ document.querySelectorAll('section,.card,.stat').forEach((el,i)=>{el.classList.a
 const logo=document.querySelector('.hero img.logo');
 if(logo&&matchMedia('(pointer:fine)').matches){addEventListener('mousemove',e=>{const x=(e.clientX/innerWidth-.5)*10,y=(e.clientY/innerHeight-.5)*8;logo.style.transform=`rotateY(${x}deg) rotateX(${-y}deg)`})}
 </script>
+
+<style>
+#flyletters{display:flex;justify-content:center;gap:8px;direction:ltr;perspective:900px;height:190px;align-items:center;overflow:visible}
+#flyletters span{font-family:Cinzel,serif;font-weight:700;font-size:clamp(80px,18vw,150px);color:#a7f3d0;text-shadow:0 0 34px rgba(52,211,153,.8),0 18px 40px #000;display:inline-block;will-change:transform,opacity}
+#flyletters span:nth-child(1){animation:fly1 5s cubic-bezier(.16,1,.3,1) infinite}
+#flyletters span:nth-child(2){animation:fly2 5s cubic-bezier(.16,1,.3,1) infinite .15s}
+#flyletters span:nth-child(3){animation:fly3 5s cubic-bezier(.16,1,.3,1) infinite .3s}
+#flyletters span:nth-child(4){animation:fly4 5s cubic-bezier(.16,1,.3,1) infinite .45s}
+@keyframes fly1{0%,55%,100%{transform:none;opacity:1}20%{transform:translate(-170px,-130px) rotate(-70deg) rotateY(160deg) scale(1.7);opacity:.25}38%{transform:translate(-60px,60px) rotate(40deg) scale(.6);opacity:.6}}
+@keyframes fly2{0%,55%,100%{transform:none;opacity:1}20%{transform:translate(-40px,160px) rotate(90deg) rotateX(180deg) scale(.5);opacity:.25}38%{transform:translate(30px,-70px) rotate(-50deg) scale(1.5);opacity:.7}}
+@keyframes fly3{0%,55%,100%{transform:none;opacity:1}20%{transform:translate(80px,-170px) rotate(140deg) rotateY(-170deg) scale(1.8);opacity:.25}38%{transform:translate(-40px,80px) rotate(-60deg) scale(.7);opacity:.6}}
+@keyframes fly4{0%,55%,100%{transform:none;opacity:1}20%{transform:translate(190px,120px) rotate(-110deg) rotateX(-160deg) scale(.6);opacity:.25}38%{transform:translate(50px,-60px) rotate(55deg) scale(1.6);opacity:.7}}
+@media (prefers-reduced-motion:reduce){#flyletters span{animation:none}}
+</style>
+<script>
+const hero=document.querySelector('.hero');
+if(hero){const fl=document.createElement('div');fl.id='flyletters';fl.innerHTML='<span>N</span><span>E</span><span>G</span><span>M</span>';hero.prepend(fl);}
+</script>
 </body></html>
