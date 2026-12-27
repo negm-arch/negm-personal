@@ -110,58 +110,25 @@ intro.addEventListener('click',endIntro);
 setTimeout(endIntro,matchMedia('(prefers-reduced-motion: reduce)').matches?500:4900);
 </script>
 <style>
-:root{--bg:#04070d;--glass:rgba(10,18,28,.72);--line:rgba(148,233,255,.16);--grn:#34d399;--cyn:#22d3ee;--txt:#eef7f4;--mut:#9fb8b2}
-body{background:var(--bg);color:var(--txt)}
-body:before{background:radial-gradient(760px 420px at 85% -5%,rgba(52,211,153,.20),transparent 65%),radial-gradient(680px 460px at 0% 80%,rgba(34,211,238,.16),transparent 65%),radial-gradient(520px 340px at 50% 45%,rgba(16,60,80,.35),transparent 70%);animation:atmo 16s ease-in-out infinite alternate}
-@keyframes atmo{to{transform:translateY(46px) scale(1.07)}}
-header{background:rgba(4,7,13,.78);border-bottom:1px solid var(--line)}
-.nav img{border-color:var(--grn)}
-.hero{padding:90px 0 50px;perspective:1000px}
-.hero img.logo{border:1px solid var(--line);border-radius:32px;box-shadow:0 40px 90px #000c,0 0 70px rgba(52,211,153,.22);transition:transform .35s ease-out;animation:floaty 6s ease-in-out infinite}
-@keyframes floaty{50%{translate:0 -12px}}
-h1{background:linear-gradient(90deg,#fff,#a7f3d0,#67e8f9,#fff);background-size:200%;-webkit-background-clip:text;background-clip:text;color:transparent}
-.btn{background:linear-gradient(135deg,#34d399,#0891b2);color:#04120c;box-shadow:0 14px 34px rgba(52,211,153,.28)}
-.btn.o{background:transparent;color:#a7f3d0;border:1px solid var(--line)}
-.stat,.card{background:var(--glass);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:26px;box-shadow:0 26px 60px #000a;transition:transform .45s cubic-bezier(.16,1,.3,1),box-shadow .45s,border-color .45s}
-.stat:hover,.card:hover{transform:translateY(-8px) scale(1.015);border-color:rgba(52,211,153,.55);box-shadow:0 34px 74px #000c,0 0 44px rgba(52,211,153,.20)}
-.stat b{color:#6ee7b7}.stats-title,.eyebrow{color:#6ee7b7}.stats-sub,.stat .desc{color:var(--mut)}
-h2:after{background:linear-gradient(90deg,var(--grn),var(--cyn));box-shadow:0 0 16px rgba(52,211,153,.55)}
-.bar i{background:linear-gradient(90deg,#059669,#22d3ee)}
-footer{color:var(--mut);border-top:1px solid var(--line)}
-.orn{color:#6ee7b7}
-#intro{background:radial-gradient(760px 460px at 50% 42%,#06231c 0%,#02040a 65%)}
-#intro:before{border-color:rgba(52,211,153,.35)}#intro:after{border-color:rgba(34,211,238,.18)}
-.intro-word,.intro-word-ar{background:linear-gradient(180deg,#fff,#6ee7b7 55%,#0e7490);-webkit-background-clip:text;background-clip:text;color:transparent}
-.intro-word-wrap:after{background:#6ee7b7;box-shadow:0 0 16px #34d399}
-.intro-name{color:var(--txt)}
-.reveal{opacity:0;transform:translateY(38px) scale(.985);transition:opacity .95s cubic-bezier(.16,1,.3,1),transform .95s cubic-bezier(.16,1,.3,1)}
+#letters-strip{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;padding:30px 12px;direction:ltr}
+.letter-card{width:min(220px,44vw);background:linear-gradient(160deg,#121722,#0b0e16);border:1px solid #d4af3766;border-radius:20px;padding:20px 14px;text-align:center;box-shadow:0 22px 50px #000a;transition:transform .4s,border-color .4s}
+.letter-card:hover{transform:translateY(-6px);border-color:#d4af37}
+.letter-card b{font-family:Cinzel,serif;font-size:66px;color:#e9c46a;text-shadow:0 0 24px rgba(212,175,55,.6);display:block}
+.letter-card i{color:#fff3c4;font-style:normal;font-weight:700;display:block;margin:8px 0}
+.letter-card span{color:#cfc3a3;font-size:14px;line-height:1.8}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .9s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1)}
 .reveal.in{opacity:1;transform:none}
-section{padding:54px 0}
-@media(max-width:640px){.hero{padding:56px 0 34px}section{padding:38px 0}}
-@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}body:before,.hero img.logo{animation:none}}
-</style>
-<script>
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
-document.querySelectorAll('section,.card,.stat').forEach((el,i)=>{el.classList.add('reveal');el.style.transitionDelay=(i%3)*.1+'s';io.observe(el)});
-const logo=document.querySelector('.hero img.logo');
-if(logo&&matchMedia('(pointer:fine)').matches){addEventListener('mousemove',e=>{const x=(e.clientX/innerWidth-.5)*10,y=(e.clientY/innerHeight-.5)*8;logo.style.transform=`rotateY(${x}deg) rotateX(${-y}deg)`})}
-</script>
-
-<style>
-#flyletters{display:flex;justify-content:center;gap:8px;direction:ltr;perspective:900px;height:190px;align-items:center;overflow:visible}
-#flyletters span{font-family:Cinzel,serif;font-weight:700;font-size:clamp(80px,18vw,150px);color:#a7f3d0;text-shadow:0 0 34px rgba(52,211,153,.8),0 18px 40px #000;display:inline-block;will-change:transform,opacity}
-#flyletters span:nth-child(1){animation:fly1 5s cubic-bezier(.16,1,.3,1) infinite}
-#flyletters span:nth-child(2){animation:fly2 5s cubic-bezier(.16,1,.3,1) infinite .15s}
-#flyletters span:nth-child(3){animation:fly3 5s cubic-bezier(.16,1,.3,1) infinite .3s}
-#flyletters span:nth-child(4){animation:fly4 5s cubic-bezier(.16,1,.3,1) infinite .45s}
-@keyframes fly1{0%,55%,100%{transform:none;opacity:1}20%{transform:translate(-170px,-130px) rotate(-70deg) rotateY(160deg) scale(1.7);opacity:.25}38%{transform:translate(-60px,60px) rotate(40deg) scale(.6);opacity:.6}}
-@keyframes fly2{0%,55%,100%{transform:none;opacity:1}20%{transform:translate(-40px,160px) rotate(90deg) rotateX(180deg) scale(.5);opacity:.25}38%{transform:translate(30px,-70px) rotate(-50deg) scale(1.5);opacity:.7}}
-@keyframes fly3{0%,55%,100%{transform:none;opacity:1}20%{transform:translate(80px,-170px) rotate(140deg) rotateY(-170deg) scale(1.8);opacity:.25}38%{transform:translate(-40px,80px) rotate(-60deg) scale(.7);opacity:.6}}
-@keyframes fly4{0%,55%,100%{transform:none;opacity:1}20%{transform:translate(190px,120px) rotate(-110deg) rotateX(-160deg) scale(.6);opacity:.25}38%{transform:translate(50px,-60px) rotate(55deg) scale(1.6);opacity:.7}}
-@media (prefers-reduced-motion:reduce){#flyletters span{animation:none}}
 </style>
 <script>
 const hero=document.querySelector('.hero');
-if(hero){const fl=document.createElement('div');fl.id='flyletters';fl.innerHTML='<span>N</span><span>E</span><span>G</span><span>M</span>';hero.prepend(fl);}
+if(hero){const strip=document.createElement('div');strip.id='letters-strip';
+strip.innerHTML=`
+<div class="letter-card"><b>N</b><i>Never Settle</i><span>متقبلش بالعادي، دايمًا في مستوى أعلى</span></div>
+<div class="letter-card"><b>E</b><i>Engineer It</i><span>هندس حلمك خطوة بخطوة لحد ما يبقى حقيقة</span></div>
+<div class="letter-card"><b>G</b><i>Grow Daily</i><span>اتعلم كل يوم، النمو الصغير بيصنع الأسطورة</span></div>
+<div class="letter-card"><b>M</b><i>Make It Legendary</i><span>اعمل شغل يفضل عايش بعدك</span></div>`;
+hero.after(strip);}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+document.querySelectorAll('section,.card,.stat,.letter-card').forEach((el,i)=>{el.classList.add('reveal');el.style.transitionDelay=(i%4)*.1+'s';io.observe(el)});
 </script>
 </body></html>
