@@ -49,6 +49,19 @@ body.intro-lock{overflow:hidden}
 body.entered .hero{animation:heroIn 1s cubic-bezier(.16,1,.3,1)}
 @keyframes heroIn{from{opacity:0;transform:translateY(36px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){#intro *{animation-duration:.01s!important;animation-delay:0s!important}#intro{transition-duration:.2s}}
+
+.hero-eyebrow{letter-spacing:8px;color:#d4af37;font-family:Cinzel;font-size:15px;margin:0 0 14px}
+.logo-frame{display:inline-block;padding:10px;border:1px solid #d4af3788;border-radius:32px;background:linear-gradient(160deg,rgba(212,175,55,.18),transparent 55%);box-shadow:0 30px 80px #000c,0 0 80px rgba(212,175,55,.25)}
+.hero{padding:72px 0 36px}
+.hero img.logo{width:min(380px,84vw)}
+h1{font-size:clamp(42px,8.5vw,76px)}
+.badges{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:14px 0 4px}
+.badges span{border:1px solid #d4af3766;color:#ffe9a3;border-radius:999px;padding:6px 14px;font-size:14px;font-weight:700;background:rgba(212,175,55,.08)}
+.scroll-cue{display:block;margin:26px auto 0;width:46px;height:46px;line-height:42px;border:1px solid #d4af37;border-radius:50%;color:#e9c46a;font-size:26px;text-decoration:none;animation:cue 1.8s ease-in-out infinite}
+@keyframes cue{50%{transform:translateY(8px)}}
+#intro{transition:transform 1.1s cubic-bezier(.76,0,.24,1),opacity 1.1s}
+.intro-name{font-size:clamp(34px,8vw,58px)}
+@media(max-width:560px){.hero{padding:44px 0 24px}.nav nav{font-size:13px;gap:9px}.btn{padding:12px 18px}.letter-card{width:44vw}.stat b{font-size:28px}}
 </style><noscript><style>#intro{display:none}</style></noscript></head><body class="intro-lock">
 <div id="intro" aria-hidden="true">
 <div class="intro-stage">
@@ -58,8 +71,8 @@ body.entered .hero{animation:heroIn 1s cubic-bezier(.16,1,.3,1)}
 </div>
 <header><div class="wrap nav"><img src="images/negm-emblem.jpg" alt="NEGM"><b>NEGM</b><nav><a href="#cv">السيرة الذاتية</a><a href="#skills">المهارات</a><a href="#works">أعمالي</a></nav></div></header>
 <main class="wrap">
-<div class="hero"><img class="logo" src="images/negm-logo-main.jpg" alt="شعار NEGM">
-<h1>أحمد فريد خليل</h1><div class="orn">— ✦ —</div><p class="role">طالب هندسة عمارة بجامعة الأزهر · ليدر الدفعة<br>مؤسس منظومة NEGM لخدمة طلاب العمارة</p>
+<div class="hero"><p class="hero-eyebrow">✦ NEGM ✦</p><div class="logo-frame"><img class="logo" src="images/negm-logo-main.jpg" alt="شعار NEGM"></div>
+<h1>أحمد فريد خليل</h1><div class="orn">— ✦ —</div><div class="badges"><span>ليدر الدفعة</span><span>مؤسس NEGM ARCHIVE</span><span>وحدة الإعلام والتسويق</span></div><p class="role">طالب هندسة عمارة بجامعة الأزهر · ليدر الدفعة<br>مؤسس منظومة NEGM لخدمة طلاب العمارة</p>
 <p class="lead">حضوري لا يُقاس بما أدرسه فقط، بل بما أبنيه حولي: منظومة متكاملة تحمل اسمي وتخدم زملائي، قيادة دفعة بلا نائب، ومحتوى يصل إلى الآلاف. أنا طالب عمارة يصنع أثره بنفسه — رؤية واضحة، وشغل يُرى ويُستخدم، وطموح لا ينتظر التخرج ليبدأ. فلسفتي ثابتة: الأداة تخدم الطالب وتعلّمه، ولا تحل محل الكلية أبداً.</p>
 <a class="btn" href="#works">شاهد أعمالي</a><a class="btn o" href="https://t.me/data1st_bot" target="_blank">جرّب البوت</a><a class="btn o" href="ahmed-farid-cv.pdf" target="_blank" rel="noopener" download>📄 نزّل الـCV PDF</a>
 <p class="lead" style="margin-top:8px;font-size:15px">لو محتاج السيرة الذاتية PDF، هتلاقيها جوه الموقع هنا — دوس على «نزّل الـCV PDF».</p>
@@ -71,12 +84,7 @@ body.entered .hero{animation:heroIn 1s cubic-bezier(.16,1,.3,1)}
 <div class="stat"><span class="lbl">وصول محتوى الصفحة</span><b><span data-n="30000">0</span>+</b><span class="desc">مشاهدة لريلز صفحة الكوميكس في أربعة أيام</span></div>
 </div></div>
 
-<div id="letters-strip">
-<div class="letter-card"><b>N</b><i>Never Settle</i><span>متقبلش بالعادي، دايمًا في مستوى أعلى</span></div>
-<div class="letter-card"><b>E</b><i>Engineer It</i><span>هندس حلمك خطوة بخطوة لحد ما يبقى حقيقة</span></div>
-<div class="letter-card"><b>G</b><i>Grow Daily</i><span>اتعلم كل يوم، النمو الصغير بيصنع الأسطورة</span></div>
-<div class="letter-card"><b>M</b><i>Make It Legendary</i><span>اعمل شغل يفضل عايش بعدك</span></div>
-</div>
+
 <section id="cv" class="reveal"><p class="eyebrow">السيرة الذاتية</p><h2>مساراتي الثلاثة</h2><div class="grid">
 <article class="card"><h3>١ · بناء منصة NEGM</h3><p>حددت احتياج طالب العمارة وبنيت NEGM ARCHIVE من الفكرة إلى التشغيل: مواد وملفات وامتحانات للفرق الأربع، سوق أدوات، روابط رسمية، ومساعد ذكاء اصطناعي يعلّم الطالب بدلاً من أن يحل عنه.</p></article>
 <article class="card"><h3>٢ · تطوير الويب والتطبيقات</h3><p>مواقع وتطبيقات من الصفر بالكود: عربي/إنجليزي RTL/LTR، وضع ليلي، بحث وفلترة، SEO وتوثيق Google، وتطبيق عام بأدوات معمارية ولعبة تفاعلية.</p></article>
@@ -95,11 +103,11 @@ body.entered .hero{animation:heroIn 1s cubic-bezier(.16,1,.3,1)}
 
 <section id="works" class="reveal"><p class="eyebrow">أعمالي</p><h2>شغل اتبنى وبيُستخدم</h2><div class="grid">
 <article class="card"><h3>🤖 NEGM ARCHIVE — البوت</h3><p>أرشيف عمارة الأزهر للفرق الأربع.</p><a href="https://t.me/data1st_bot" target="_blank">t.me/data1st_bot</a></article>
-<article class="card"><h3>📢 قناة إعلانات عمارة</h3><p>قناة إعلانات لقسم هندسة العمارة أسستها وأديرها لنشر إعلانات وملفات الطلاب بشكل منظم. اللينك متاح عند الطلب.</p></article>
+<article class="card"><h3>📢 قناة إعلانات عمارة</h3><p>قناة إعلانات لقسم هندسة العمارة أسستها وأديرها لنشر إعلانات وملفات الطلاب بشكل منظم. </p><a href="https://t.me/arch_azhar" target="_blank">t.me/arch_azhar</a></article>
 <article class="card"><h3>✦ تطبيق NEGM العام</h3><p>تطبيق عام بهوية فاخرة وأدوات معمارية: تقسيم لوحة، حاسبة سلم، 284 لوناً.</p><a href="https://negm-arch.github.io/negm-general/" target="_blank">negm-arch.github.io/negm-general</a></article>
-<article class="card"><h3>🎮 لعبة ابني الفيلا</h3><p>لعبة معمارية تفاعلية صممتها وبنيتها، فيها تقييم معماري ورضا عميل ومستويات متدرجة. اللينك متاح عند الطلب.</p></article>
+<article class="card"><h3>🎮 لعبة ابني الفيلا</h3><p>لعبة معمارية تفاعلية صممتها وبنيتها، فيها تقييم معماري ورضا عميل ومستويات متدرجة.</p><a href="https://negm-arch.github.io/negm-personal/games/build-the-villa.html" target="_blank">العب ابني الفيلا</a></article>
 <article class="card"><h3>🏛️ نموذج موقع تجريبي</h3><p>نموذج شخصي تجريبي بالكود، ليس موقعاً رسمياً للقسم ولم يحصل على اعتماد رئاسة القسم.</p><a href="https://negm-arch.github.io/" target="_blank">negm-arch.github.io</a></article>
-<article class="card"><h3>🎬 مهندس تحت الإنشاء</h3><p>صفحة كوميكس وريلز يومية عن العميل والمهندس أديرها بالكامل، وتجاوز محتواها 30 ألف مشاهدة في أربعة أيام. اللينك متاح عند الطلب.</p></article>
+<article class="card"><h3>🎬 مهندس تحت الإنشاء</h3><p>صفحة كوميكس وريلز يومية عن العميل والمهندس أديرها بالكامل، وتجاوز محتواها 30 ألف مشاهدة في أربعة أيام.</p></article>
 </div></section>
 
 </main>
@@ -134,7 +142,7 @@ strip.innerHTML=`
 <div class="letter-card"><b>G</b><i>Grow Daily</i><span>اتعلم كل يوم، النمو الصغير بيصنع الأسطورة</span></div>
 <div class="letter-card"><b>M</b><i>Make It Legendary</i><span>اعمل شغل يفضل عايش بعدك</span></div>`;
 hero.after(strip);}
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
-document.querySelectorAll('section,.card,.stat,.letter-card').forEach((el,i)=>{el.classList.add('reveal');el.style.transitionDelay=(i%4)*.1+'s';io.observe(el)});
+const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io2.unobserve(e.target)}}),{threshold:.1});
+document.querySelectorAll('section,.card,.stat,.letter-card').forEach((el,i)=>{el.classList.add('reveal');el.style.transitionDelay=(i%4)*.1+'s';io2.observe(el)});
 </script>
 </body></html>
