@@ -453,3 +453,88 @@ if (canSection) {
     })();
   }
 }
+
+/* =========================================================
+   PAGE 04 — PROOF OF WORK
+========================================================= */
+
+const proofSection = document.querySelector(".proof");
+
+if (proofSection) {
+  const proofBg = proofSection.querySelector(".proof-bg");
+  const proofReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const proofObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          proofSection.classList.add("active");
+          proofObserver.unobserve(proofSection);
+        }
+      });
+    },
+    { threshold: 0, rootMargin: '0px 0px -15% 0px' }
+  );
+
+  proofObserver.observe(proofSection);
+
+  const proofRevealObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in");
+          proofRevealObserver.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.25 }
+  );
+
+  proofSection
+    .querySelectorAll(".proof-reveal")
+    .forEach((el) => proofRevealObserver.observe(el));
+
+  const proofSceneObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in");
+          proofSceneObserver.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.3 }
+  );
+
+  proofSection
+    .querySelectorAll(".proof-scene")
+    .forEach((el) => proofSceneObserver.observe(el));
+
+  /* subtle camera drift on the blueprint background */
+  if (!proofReduced) {
+    let proofTargetX = 0;
+    let proofTargetY = 0;
+    let proofCurrentX = 0;
+    let proofCurrentY = 0;
+
+    proofSection.addEventListener("mousemove", (event) => {
+      proofTargetX = (event.clientX / window.innerWidth - 0.5) * 18;
+      proofTargetY = (event.clientY / window.innerHeight - 0.5) * 12;
+    });
+
+    proofSection.addEventListener("mouseleave", () => {
+      proofTargetX = 0;
+      proofTargetY = 0;
+    });
+
+    (function animateProofCamera() {
+      proofCurrentX += (proofTargetX - proofCurrentX) * 0.045;
+      proofCurrentY += (proofTargetY - proofCurrentY) * 0.045;
+      if (proofBg) {
+        proofBg.style.transform =
+          `translate3d(${proofCurrentX}px, ${proofCurrentY}px, 0) scale(1.03)`;
+      }
+      requestAnimationFrame(animateProofCamera);
+    })();
+  }
+}
