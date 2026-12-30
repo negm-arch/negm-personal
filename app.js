@@ -321,10 +321,26 @@ if (identitySection) {
         }
       });
     },
-    { threshold: 0.22 }
+    { threshold: 0, rootMargin: '0px 0px -15% 0px' }
   );
 
   identityObserver.observe(identitySection);
+
+  const revealObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.25 }
+  );
+
+  identitySection
+    .querySelectorAll(".id-reveal")
+    .forEach((el) => revealObserver.observe(el));
 
   /* subtle camera drift on the plan */
   let idTargetX = 0;
