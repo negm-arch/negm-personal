@@ -301,3 +301,52 @@ document.addEventListener("keydown", (event) => {
   }
 
 });
+
+
+/* =========================================================
+   PAGE 02 — INTERACTION (Ahmed's code, merged)
+========================================================= */
+
+const page02 = document.querySelector(".negm-page-02");
+
+if (page02) {
+  const page02Plan = page02.querySelector(".plan-wrapper");
+  const page02Grid = page02.querySelector(".grid");
+
+  window.addEventListener("mousemove", (event) => {
+    const x = (event.clientX / window.innerWidth - 0.5) * 2;
+    const y = (event.clientY / window.innerHeight - 0.5) * 2;
+    if (page02Plan) {
+      page02Plan.style.marginLeft = `${x * 14}px`;
+      page02Plan.style.marginTop = `${y * 10}px`;
+    }
+    if (page02Grid) {
+      page02Grid.style.marginLeft = `${x * 20}px`;
+      page02Grid.style.marginTop = `${y * 15}px`;
+    }
+  });
+
+  window.addEventListener("touchmove", (event) => {
+    if (!event.touches.length) return;
+    const touch = event.touches[0];
+    const x = (touch.clientX / window.innerWidth - 0.5) * 2;
+    const y = (touch.clientY / window.innerHeight - 0.5) * 2;
+    if (page02Plan) {
+      page02Plan.style.marginLeft = `${x * 8}px`;
+      page02Plan.style.marginTop = `${y * 6}px`;
+    }
+  }, { passive: true });
+
+  const page02Observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          page02.classList.add("active");
+        }
+      });
+    },
+    { threshold: 0.35 }
+  );
+
+  page02Observer.observe(page02);
+}
