@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&display=swap"
     rel="stylesheet"
   />
 
@@ -294,7 +294,7 @@
     </div>
 
     <div class="hero-counter">
-      01 <small>/ 04</small>
+      01 <small>/ 06</small>
     </div>
 
     <button class="hero-next" aria-label="Next section">
@@ -306,68 +306,118 @@
 </section>
 
 
-    <!-- NEGM — PAGE 02 -->
-    <section class="negm-page-02" id="about">
-      <div class="grid"></div>
-      <div class="top-id"><div class="line"></div><span>NEGM / ARCH</span></div>
-      <div class="page-number">02 / <strong>06</strong></div>
-      <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
-      <div class="stage">
-        <div class="plan-wrapper"><div class="plan">
-          <svg viewBox="0 0 1000 620" aria-hidden="true">
-            <rect x="120" y="90" width="760" height="440" class="blue"/>
-            <line x1="120" y1="300" x2="880" y2="300"/>
-            <line x1="370" y1="90" x2="370" y2="300"/>
-            <line x1="650" y1="90" x2="650" y2="300"/>
-            <line x1="270" y1="300" x2="270" y2="530"/>
-            <line x1="570" y1="300" x2="570" y2="530"/>
-            <line x1="760" y1="300" x2="760" y2="530"/>
-            <line x1="120" y1="180" x2="370" y2="180" class="thin"/>
-            <line x1="650" y1="190" x2="880" y2="190" class="thin"/>
-            <line x1="270" y1="410" x2="570" y2="410" class="thin"/>
-            <line x1="570" y1="390" x2="760" y2="390" class="thin"/>
-            <circle cx="500" cy="300" r="70" class="blue"/>
-            <circle cx="500" cy="300" r="42" class="thin"/>
-            <line x1="500" y1="230" x2="500" y2="370" class="thin"/>
-            <line x1="430" y1="300" x2="570" y2="300" class="thin"/>
-            <path d="M270 300 A70 70 0 0 1 340 370" class="thin"/>
-            <path d="M760 300 A70 70 0 0 0 690 370" class="thin"/>
-            <line x1="830" y1="55" x2="830" y2="15" class="blue"/>
-            <path d="M820 25 L830 10 L840 25" class="blue"/>
-            <line x1="120" y1="560" x2="880" y2="560" class="thin"/>
-            <line x1="120" y1="550" x2="120" y2="570" class="thin"/>
-            <line x1="880" y1="550" x2="880" y2="570" class="thin"/>
-            <line x1="170" y1="90" x2="170" y2="65" class="thin"/>
-            <line x1="270" y1="90" x2="270" y2="65" class="thin"/>
-            <line x1="370" y1="90" x2="370" y2="65" class="thin"/>
-            <line x1="470" y1="90" x2="470" y2="65" class="thin"/>
-            <line x1="570" y1="90" x2="570" y2="65" class="thin"/>
-            <line x1="670" y1="90" x2="670" y2="65" class="thin"/>
-            <line x1="770" y1="90" x2="770" y2="65" class="thin"/>
-          </svg>
-        </div></div>
-        <div class="scan-line"></div>
-        <div class="core"></div>
-        <div class="type-layer">
-          <div class="floating-word word-1"><span>01</span> DESIGN</div>
-          <div class="floating-word word-2"><span>02</span> DIGITAL</div>
-          <div class="floating-word word-3"><span>03</span> VISUAL</div>
-          <div class="floating-word word-4"><span>04</span> BUILD</div>
-        </div>
-        <div class="name">
-          <span class="small">THE PERSON BEHIND THE WORK</span>
-          <h2>AHMED <span>FAREED</span></h2>
-        </div>
-        <div class="statement"><p>I DON'T JUST DESIGN <span>SPACES.</span><br>I DESIGN <span>EXPERIENCES.</span></p></div>
+    <!-- =======================================================
+         PAGE 02 — IDENTITY
+    ======================================================== -->
+
+    <section class="identity" id="about" aria-label="Identity">
+
+      <div class="identity-line" aria-hidden="true"></div>
+
+      <!-- architectural plan, drawn in SVG -->
+      <div class="identity-plan" aria-hidden="true">
+        <svg viewBox="0 0 1000 700" preserveAspectRatio="xMidYMid meet">
+          <rect x="140" y="110" width="720" height="470" class="plan-blue" pathLength="100"/>
+          <rect x="175" y="145" width="650" height="400" class="plan-thin" pathLength="100"/>
+          <line x1="140" y1="345" x2="860" y2="345" pathLength="100"/>
+          <line x1="400" y1="110" x2="400" y2="345" pathLength="100"/>
+          <line x1="640" y1="110" x2="640" y2="345" pathLength="100"/>
+          <line x1="300" y1="345" x2="300" y2="580" pathLength="100"/>
+          <line x1="560" y1="345" x2="560" y2="580" pathLength="100"/>
+          <line x1="740" y1="345" x2="740" y2="580" pathLength="100"/>
+          <line x1="140" y1="225" x2="400" y2="225" class="plan-thin" pathLength="100"/>
+          <line x1="640" y1="235" x2="860" y2="235" class="plan-thin" pathLength="100"/>
+          <line x1="300" y1="465" x2="560" y2="465" class="plan-thin" pathLength="100"/>
+          <line x1="560" y1="440" x2="740" y2="440" class="plan-thin" pathLength="100"/>
+          <circle cx="500" cy="345" r="78" class="plan-blue" pathLength="100"/>
+          <circle cx="500" cy="345" r="46" class="plan-thin" pathLength="100"/>
+          <line x1="500" y1="267" x2="500" y2="423" class="plan-thin" pathLength="100"/>
+          <line x1="422" y1="345" x2="578" y2="345" class="plan-thin" pathLength="100"/>
+          <path d="M300 345 A78 78 0 0 1 378 423" class="plan-thin" pathLength="100"/>
+          <path d="M740 345 A78 78 0 0 0 662 423" class="plan-thin" pathLength="100"/>
+          <line x1="400" y1="300" x2="460" y2="300" class="plan-blue" pathLength="100"/>
+          <line x1="640" y1="150" x2="640" y2="210" class="plan-blue" pathLength="100"/>
+          <line x1="830" y1="70" x2="830" y2="28" class="plan-blue" pathLength="100"/>
+          <path d="M819 40 L830 24 L841 40" class="plan-blue" pathLength="100"/>
+          <line x1="140" y1="625" x2="860" y2="625" class="plan-thin" pathLength="100"/>
+          <line x1="140" y1="613" x2="140" y2="637" class="plan-thin" pathLength="100"/>
+          <line x1="860" y1="613" x2="860" y2="637" class="plan-thin" pathLength="100"/>
+          <line x1="95" y1="110" x2="95" y2="580" class="plan-thin" pathLength="100"/>
+          <line x1="83" y1="110" x2="107" y2="110" class="plan-thin" pathLength="100"/>
+          <line x1="83" y1="580" x2="107" y2="580" class="plan-thin" pathLength="100"/>
+          <line x1="230" y1="110" x2="230" y2="82" class="plan-thin" pathLength="100"/>
+          <line x1="400" y1="110" x2="400" y2="82" class="plan-thin" pathLength="100"/>
+          <line x1="570" y1="110" x2="570" y2="82" class="plan-thin" pathLength="100"/>
+          <line x1="740" y1="110" x2="740" y2="82" class="plan-thin" pathLength="100"/>
+        </svg>
       </div>
-      <div class="bottom-data">
-        <div class="data-left">
-          <div class="data-item"><b>02</b> / IDENTITY</div>
-          <div class="data-item">ARCHITECTURE</div>
-          <div class="data-item">VISUAL SYSTEM</div>
+
+      <div class="identity-inner">
+
+        <div class="identity-top id-reveal" style="--d:.15s">
+          <span class="identity-label">IDENTITY / 02</span>
+          <span class="identity-count">02 <small>/ 06</small></span>
         </div>
-        <div class="scroll">SCROLL TO EXPLORE<div class="scroll-line"></div></div>
+
+        <div class="identity-main">
+
+          <div class="identity-left">
+            <h2 class="identity-name id-reveal" style="--d:.55s">
+              AHMED<br>FAREED
+            </h2>
+            <p class="identity-descriptor id-reveal" style="--d:.85s">
+              ARCHITECTURE STUDENT / VISUAL CREATOR / DIGITAL BUILDER
+            </p>
+            <p class="identity-en id-reveal" style="--d:1.1s">
+              I am an architecture student at Al-Azhar University, building my identity at the intersection of architecture, digital creation, visual communication, and leadership. I don't see architecture as a subject limited to drawings and buildings; I see it as a way of thinking, solving problems, organizing ideas, and turning imagination into something people can actually experience.
+            </p>
+          </div>
+
+          <div class="identity-right">
+            <p class="identity-ar id-reveal" style="--d:1.35s" dir="rtl" lang="ar">
+              أنا طالب هندسة عمارة بجامعة الأزهر، أبني هويتي عند نقطة التقاء العمارة بصناعة المحتوى الرقمي، والتواصل البصري، والقيادة. ولا أرى العمارة كمجرد دراسة تقتصر على الرسومات والمباني، بل أراها طريقة للتفكير، وحل المشكلات، وتنظيم الأفكار، وتحويل الخيال إلى شيء حقيقي يمكن للآخرين رؤيته وتجربته والاستفادة منه.
+            </p>
+          </div>
+
+        </div>
+
+        <div class="identity-paths">
+          <div class="identity-path id-reveal" style="--d:1.7s">
+            <span>01</span>
+            <h3>ARCHITECTURE</h3>
+            <p>Spatial Thinking / Design / Drawing</p>
+          </div>
+          <div class="identity-path id-reveal" style="--d:1.9s">
+            <span>02</span>
+            <h3>DIGITAL</h3>
+            <p>Web / Systems / AI</p>
+          </div>
+          <div class="identity-path id-reveal" style="--d:2.1s">
+            <span>03</span>
+            <h3>VISUAL</h3>
+            <p>Video / Content / Motion</p>
+          </div>
+        </div>
+
+        <div class="identity-signature id-reveal" style="--d:2.4s">
+          <p class="signature-en">
+            MY PRESENCE IS NOT DEFINED ONLY BY WHAT I STUDY,<br>
+            BUT BY WHAT I BUILD AROUND ME.
+          </p>
+          <p class="signature-ar" dir="rtl" lang="ar">
+            حضوري لا يُقاس بما أدرسه فقط، بل بما أبنيه حولي.
+          </p>
+        </div>
+
+        <div class="identity-footer id-reveal" style="--d:2.7s">
+          <span>AL-AZHAR UNIVERSITY</span>
+          <span>ARCHITECTURE</span>
+          <span>NEGM / AHMED FAREED</span>
+          <span class="identity-footer-num">02</span>
+        </div>
+
       </div>
+
     </section>
 
 

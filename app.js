@@ -304,49 +304,51 @@ document.addEventListener("keydown", (event) => {
 
 
 /* =========================================================
-   PAGE 02 — INTERACTION (Ahmed's code, merged)
+   PAGE 02 — IDENTITY
 ========================================================= */
 
-const page02 = document.querySelector(".negm-page-02");
+const identitySection = document.querySelector(".identity");
 
-if (page02) {
-  const page02Plan = page02.querySelector(".plan-wrapper");
-  const page02Grid = page02.querySelector(".grid");
+if (identitySection) {
+  const identityPlan = identitySection.querySelector(".identity-plan");
 
-  window.addEventListener("mousemove", (event) => {
-    const x = (event.clientX / window.innerWidth - 0.5) * 2;
-    const y = (event.clientY / window.innerHeight - 0.5) * 2;
-    if (page02Plan) {
-      page02Plan.style.marginLeft = `${x * 14}px`;
-      page02Plan.style.marginTop = `${y * 10}px`;
-    }
-    if (page02Grid) {
-      page02Grid.style.marginLeft = `${x * 20}px`;
-      page02Grid.style.marginTop = `${y * 15}px`;
-    }
-  });
-
-  window.addEventListener("touchmove", (event) => {
-    if (!event.touches.length) return;
-    const touch = event.touches[0];
-    const x = (touch.clientX / window.innerWidth - 0.5) * 2;
-    const y = (touch.clientY / window.innerHeight - 0.5) * 2;
-    if (page02Plan) {
-      page02Plan.style.marginLeft = `${x * 8}px`;
-      page02Plan.style.marginTop = `${y * 6}px`;
-    }
-  }, { passive: true });
-
-  const page02Observer = new IntersectionObserver(
+  const identityObserver = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
-          page02.classList.add("active");
+          identitySection.classList.add("active");
+          identityObserver.unobserve(identitySection);
         }
       });
     },
-    { threshold: 0.35 }
+    { threshold: 0.22 }
   );
 
-  page02Observer.observe(page02);
+  identityObserver.observe(identitySection);
+
+  /* subtle camera drift on the plan */
+  let idTargetX = 0;
+  let idTargetY = 0;
+  let idCurrentX = 0;
+  let idCurrentY = 0;
+
+  identitySection.addEventListener("mousemove", (event) => {
+    idTargetX = (event.clientX / window.innerWidth - 0.5) * -22;
+    idTargetY = (event.clientY / window.innerHeight - 0.5) * -14;
+  });
+
+  identitySection.addEventListener("mouseleave", () => {
+    idTargetX = 0;
+    idTargetY = 0;
+  });
+
+  (function animateIdentityCamera() {
+    idCurrentX += (idTargetX - idCurrentX) * 0.045;
+    idCurrentY += (idTargetY - idCurrentY) * 0.045;
+    if (identityPlan) {
+      identityPlan.style.transform =
+        `translate3d(${idCurrentX}px, ${idCurrentY}px, 0) scale(1.03)`;
+    }
+    requestAnimationFrame(animateIdentityCamera);
+  })();
 }

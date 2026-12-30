@@ -1941,74 +1941,336 @@ a.project {
 }
 
 /* =========================================================
-   NEGM — PAGE 02 (Ahmed's code, merged)
+   PAGE 02 — IDENTITY
 ========================================================= */
-.negm-page-02{position:relative;width:100%;height:100vh;min-height:760px;overflow:hidden;background:radial-gradient(circle at 50% 50%,rgba(0,125,255,.055),transparent 35%),#050505;color:#f4f4f4;font-family:Arial,Helvetica,sans-serif}
-.negm-page-02 .grid{position:absolute;inset:-20%;opacity:.13;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:80px 80px;transform:perspective(900px) rotateX(62deg) translateY(20%);transform-origin:center center;transition:transform 1.8s cubic-bezier(.16,1,.3,1),opacity 1.5s ease}
-.negm-page-02.active .grid{transform:perspective(900px) rotateX(62deg) translateY(10%) scale(1.15);opacity:.2}
-.negm-page-02 .top-id{position:absolute;top:42px;left:48px;z-index:20;display:flex;align-items:center;gap:14px;font-size:11px;letter-spacing:4px;font-weight:600;opacity:.75}
-.negm-page-02 .top-id .line{width:34px;height:1px;background:#168cff;box-shadow:0 0 8px rgba(22,140,255,.8)}
-.negm-page-02 .page-number{position:absolute;top:42px;right:48px;z-index:20;font-size:10px;letter-spacing:4px;color:rgba(255,255,255,.4)}
-.negm-page-02 .page-number strong{color:#168cff;font-weight:500}
-.negm-page-02 .stage{position:absolute;inset:0;display:flex;justify-content:center;align-items:center;perspective:1400px}
-.negm-page-02 .plan-wrapper{position:absolute;width:min(850px,78vw);height:min(530px,58vh);left:50%;top:50%;transform:translate(-50%,-50%) rotateX(58deg) rotateZ(-8deg) scale(.82);transform-origin:center center;transition:transform 2.2s cubic-bezier(.16,1,.3,1),opacity 1.2s ease;opacity:.78}
-.negm-page-02.active .plan-wrapper{transform:translate(-50%,-50%) rotateX(58deg) rotateZ(-8deg) scale(1)}
-.negm-page-02 .plan{position:absolute;inset:0;filter:drop-shadow(0 0 5px rgba(0,128,255,.3)) drop-shadow(0 0 18px rgba(0,128,255,.08))}
-.negm-page-02 .plan svg{width:100%;height:100%;overflow:visible}
-.negm-page-02 .plan path,.negm-page-02 .plan line,.negm-page-02 .plan rect,.negm-page-02 .plan circle{fill:none;stroke:#dfeaff;stroke-width:1.2;vector-effect:non-scaling-stroke;opacity:.75;stroke-dasharray:1600;stroke-dashoffset:1600;transition:stroke-dashoffset 2.8s cubic-bezier(.77,0,.18,1),opacity 1s ease}
-.negm-page-02.active .plan path,.negm-page-02.active .plan line,.negm-page-02.active .plan rect,.negm-page-02.active .plan circle{stroke-dashoffset:0}
-.negm-page-02 .plan .blue{stroke:#168cff;filter:drop-shadow(0 0 6px rgba(22,140,255,.8))}
-.negm-page-02 .plan .thin{stroke-width:.7;opacity:.4}
-.negm-page-02 .scan-line{position:absolute;width:90vw;height:1px;left:-100vw;top:50%;background:linear-gradient(90deg,transparent,#168cff 45%,#ffffff 50%,#168cff 55%,transparent);box-shadow:0 0 12px #168cff,0 0 30px rgba(22,140,255,.7);opacity:0;z-index:8;transition:left 2s cubic-bezier(.16,1,.3,1),opacity .5s ease}
-.negm-page-02.active .scan-line{left:5vw;opacity:.9}
-.negm-page-02 .core{position:absolute;width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 10px #fff,0 0 25px #168cff,0 0 60px rgba(22,140,255,.8);opacity:0;transform:scale(.2);transition:opacity 1s ease 1.2s,transform 1.5s cubic-bezier(.16,1,.3,1) 1.2s}
-.negm-page-02.active .core{opacity:1;transform:scale(1)}
-.negm-page-02 .type-layer{position:absolute;inset:0;display:flex;justify-content:center;align-items:center;z-index:12;pointer-events:none}
-.negm-page-02 .floating-word{position:absolute;font-size:10px;letter-spacing:6px;text-transform:uppercase;color:rgba(255,255,255,.5);opacity:0;transform:translateY(20px);transition:opacity .8s ease,transform 1s cubic-bezier(.16,1,.3,1)}
-.negm-page-02.active .floating-word{opacity:1;transform:translateY(0)}
-.negm-page-02 .word-1{left:14%;top:34%;transition-delay:1.8s}
-.negm-page-02 .word-2{right:15%;top:39%;transition-delay:2.1s}
-.negm-page-02 .word-3{left:18%;bottom:30%;transition-delay:2.4s}
-.negm-page-02 .word-4{right:18%;bottom:27%;transition-delay:2.7s}
-.negm-page-02 .floating-word span{color:#168cff}
-.negm-page-02 .name{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(.9);text-align:center;opacity:0;transition:opacity 1.2s ease 3.2s,transform 1.5s cubic-bezier(.16,1,.3,1) 3.2s}
-.negm-page-02.active .name{opacity:1;transform:translate(-50%,-50%) scale(1)}
-.negm-page-02 .name .small{display:block;margin-bottom:15px;font-size:9px;letter-spacing:8px;color:#168cff}
-.negm-page-02 .name h2{font-size:clamp(48px,9vw,125px);line-height:.8;letter-spacing:clamp(5px,1vw,16px);font-weight:700;color:#f5f5f5;text-shadow:0 0 30px rgba(255,255,255,.05)}
-.negm-page-02 .name h2 span{color:#168cff;text-shadow:0 0 20px rgba(22,140,255,.6),0 0 60px rgba(22,140,255,.25)}
-.negm-page-02 .statement{position:absolute;left:50%;bottom:14%;transform:translateX(-50%) translateY(20px);width:min(700px,80vw);text-align:center;opacity:0;transition:opacity 1s ease 4.2s,transform 1.2s cubic-bezier(.16,1,.3,1) 4.2s}
-.negm-page-02.active .statement{opacity:1;transform:translateX(-50%) translateY(0)}
-.negm-page-02 .statement p{font-size:clamp(15px,2vw,25px);line-height:1.35;letter-spacing:3px;font-weight:300;color:#eaeaea}
-.negm-page-02 .statement p span{color:#168cff;text-shadow:0 0 12px rgba(22,140,255,.6)}
-.negm-page-02 .bottom-data{position:absolute;left:48px;right:48px;bottom:35px;display:flex;justify-content:space-between;align-items:end;z-index:20}
-.negm-page-02 .data-left{display:flex;gap:28px}
-.negm-page-02 .data-item{font-size:8px;letter-spacing:3px;color:rgba(255,255,255,.32)}
-.negm-page-02 .data-item b{color:#168cff;font-weight:500}
-.negm-page-02 .scroll{display:flex;align-items:center;gap:10px;font-size:8px;letter-spacing:3px;color:rgba(255,255,255,.35)}
-.negm-page-02 .scroll-line{width:45px;height:1px;background:rgba(255,255,255,.25);position:relative;overflow:hidden}
-.negm-page-02 .scroll-line::after{content:"";position:absolute;left:-100%;top:0;width:100%;height:100%;background:#168cff;animation:page02ScrollPulse 2s infinite ease-in-out}
-@keyframes page02ScrollPulse{0%{left:-100%}50%{left:0}100%{left:100%}}
-.negm-page-02 .corner{position:absolute;width:30px;height:30px;opacity:.4}
-.negm-page-02 .corner::before,.negm-page-02 .corner::after{content:"";position:absolute;background:#168cff}
-.negm-page-02 .corner::before{width:100%;height:1px}
-.negm-page-02 .corner::after{width:1px;height:100%}
-.negm-page-02 .corner.tl{top:110px;left:48px}
-.negm-page-02 .corner.tr{top:110px;right:48px;transform:rotate(90deg)}
-.negm-page-02 .corner.bl{bottom:100px;left:48px;transform:rotate(-90deg)}
-.negm-page-02 .corner.br{bottom:100px;right:48px;transform:rotate(180deg)}
-@media(max-width:700px){
-.negm-page-02{min-height:700px}
-.negm-page-02 .top-id{left:22px;top:25px;font-size:8px;letter-spacing:3px}
-.negm-page-02 .page-number{right:22px;top:25px;font-size:8px}
-.negm-page-02 .plan-wrapper{width:125vw;height:55vh;transform:translate(-50%,-50%) rotateX(58deg) rotateZ(-8deg) scale(.75)}
-.negm-page-02.active .plan-wrapper{transform:translate(-50%,-50%) rotateX(58deg) rotateZ(-8deg) scale(.9)}
-.negm-page-02 .floating-word{font-size:7px;letter-spacing:4px}
-.negm-page-02 .word-1{left:8%}.negm-page-02 .word-2{right:8%}.negm-page-02 .word-3{left:8%}.negm-page-02 .word-4{right:8%}
-.negm-page-02 .statement{bottom:17%}
-.negm-page-02 .statement p{font-size:12px;letter-spacing:2px}
-.negm-page-02 .bottom-data{left:22px;right:22px;bottom:20px}
-.negm-page-02 .data-left{gap:10px}
-.negm-page-02 .data-item{font-size:6px;letter-spacing:2px}
-.negm-page-02 .scroll{display:none}
-.negm-page-02 .corner.tl{left:22px}.negm-page-02 .corner.tr{right:22px}.negm-page-02 .corner.bl{left:22px}.negm-page-02 .corner.br{right:22px}
+
+.identity {
+  position: relative;
+  min-height: 100svh;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 72% 38%, rgba(22,136,255,.07), transparent 46%),
+    var(--black);
+  isolation: isolate;
+}
+
+/* thin electric-blue line carrying over from Page 01 */
+.identity-line {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  z-index: 6;
+  background: linear-gradient(90deg, transparent, var(--blue) 30%, #fff 50%, var(--blue) 70%, transparent);
+  box-shadow: 0 0 14px rgba(22,136,255,.85), 0 0 42px rgba(22,136,255,.4);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 1.6s var(--ease);
+}
+
+.identity.active .identity-line {
+  transform: scaleX(1);
+}
+
+/* architectural plan foundation */
+.identity-plan {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  transition: transform 1.2s var(--ease);
+}
+
+.identity-plan svg {
+  width: min(1180px, 96vw);
+  height: auto;
+  max-height: 92svh;
+  overflow: visible;
+  filter: drop-shadow(0 0 6px rgba(22,136,255,.18));
+}
+
+.identity-plan rect,
+.identity-plan line,
+.identity-plan circle,
+.identity-plan path {
+  fill: none;
+  stroke: rgba(235,242,255,.5);
+  stroke-width: 1.3;
+  vector-effect: non-scaling-stroke;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  transition: stroke-dashoffset 2.4s cubic-bezier(.65,0,.25,1) .35s;
+}
+
+.identity-plan .plan-blue {
+  stroke: rgba(82,182,255,.85);
+  filter: drop-shadow(0 0 5px rgba(22,136,255,.7));
+}
+
+.identity-plan .plan-thin {
+  stroke: rgba(235,242,255,.3);
+  stroke-width: .8;
+}
+
+.identity.active .identity-plan rect,
+.identity.active .identity-plan line,
+.identity.active .identity-plan circle,
+.identity.active .identity-plan path {
+  stroke-dashoffset: 0;
+}
+
+.identity-inner {
+  position: relative;
+  z-index: 3;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(20px, 3.2vh, 36px);
+  padding: clamp(76px, 8.5vh, 96px) clamp(22px, 6vw, 88px) clamp(24px, 3.5vh, 40px);
+}
+
+/* cinematic reveal */
+.id-reveal {
+  opacity: 0;
+  transform: translate3d(0, 34px, 0);
+  transition:
+    opacity 1.1s var(--ease) var(--d, 0s),
+    transform 1.1s var(--ease) var(--d, 0s);
+}
+
+.identity.active .id-reveal {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.identity-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-family: var(--font-display);
+  font-size: 11px;
+  letter-spacing: .42em;
+  color: rgba(243,245,247,.62);
+}
+
+.identity-label {
+  color: var(--blue-bright);
+}
+
+.identity-count small {
+  color: rgba(243,245,247,.35);
+}
+
+.identity-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+  gap: clamp(36px, 6vw, 110px);
+  align-items: end;
+}
+
+.identity-name {
+  font-family: var(--font-display);
+  font-size: clamp(58px, 7.8vw, 122px);
+  line-height: .86;
+  font-weight: 600;
+  letter-spacing: -.02em;
+  color: var(--white);
+  text-shadow: 0 0 38px rgba(22,136,255,.14);
+}
+
+.identity-descriptor {
+  margin-top: 16px;
+  font-size: 11px;
+  letter-spacing: .34em;
+  line-height: 2;
+  color: var(--blue-bright);
+}
+
+.identity-en {
+  margin-top: 18px;
+  max-width: 620px;
+  font-size: clamp(15px, 1.25vw, 18px);
+  font-weight: 300;
+  line-height: 1.85;
+  color: rgba(243,245,247,.82);
+}
+
+.identity-ar {
+  font-family: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, sans-serif;
+  font-size: clamp(17px, 1.5vw, 21px);
+  font-weight: 400;
+  line-height: 2.05;
+  color: rgba(243,245,247,.92);
+  border-right: 2px solid var(--blue);
+  padding-right: 22px;
+  box-shadow: 14px 0 34px -22px rgba(22,136,255,.8);
+}
+
+.identity-paths {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(24px, 4vw, 64px);
+}
+
+.identity-path {
+  border-top: 1px solid rgba(243,245,247,.22);
+  padding-top: 16px;
+  position: relative;
+}
+
+.identity-path::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: 44px;
+  height: 1px;
+  background: var(--blue);
+  box-shadow: 0 0 10px rgba(22,136,255,.9);
+}
+
+.identity-path span {
+  font-family: var(--font-display);
+  font-size: 11px;
+  letter-spacing: .3em;
+  color: var(--blue-bright);
+}
+
+.identity-path h3 {
+  margin-top: 10px;
+  font-family: var(--font-display);
+  font-size: clamp(21px, 2.3vw, 34px);
+  font-weight: 500;
+  letter-spacing: .06em;
+  color: var(--white);
+}
+
+.identity-path p {
+  margin-top: 8px;
+  font-size: 12px;
+  letter-spacing: .18em;
+  line-height: 1.9;
+  color: rgba(243,245,247,.55);
+}
+
+.identity-signature {
+  text-align: center;
+}
+
+.signature-en {
+  font-family: var(--font-display);
+  font-size: clamp(19px, 2.5vw, 36px);
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: .08em;
+  color: var(--white);
+  text-shadow: 0 0 26px rgba(22,136,255,.22);
+}
+
+.signature-ar {
+  margin-top: 10px;
+  font-family: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, sans-serif;
+  font-size: clamp(20px, 2.2vw, 30px);
+  font-weight: 500;
+  line-height: 1.9;
+  color: var(--blue-bright);
+  text-shadow: 0 0 22px rgba(22,136,255,.4);
+}
+
+.identity-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 38px;
+  align-items: baseline;
+  border-top: 1px solid rgba(243,245,247,.14);
+  padding-top: 18px;
+  font-size: 10px;
+  letter-spacing: .34em;
+  color: rgba(243,245,247,.48);
+}
+
+.identity-footer-num {
+  margin-left: auto;
+  font-family: var(--font-display);
+  font-size: 15px;
+  color: var(--blue-bright);
+}
+
+/* mobile: stacked editorial recomposition */
+@media (max-width: 760px) {
+  .identity-plan svg {
+    width: 150vw;
+    max-height: none;
+    opacity: .8;
+  }
+
+  .identity-inner {
+    justify-content: flex-start;
+    gap: 30px;
+    padding: 92px 22px 36px;
+  }
+
+  .identity-main {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 30px;
+  }
+
+  .identity-name {
+    font-size: clamp(54px, 16.5vw, 84px);
+  }
+
+  .identity-descriptor {
+    font-size: 10px;
+    letter-spacing: .26em;
+  }
+
+  .identity-en {
+    font-size: 15.5px;
+    line-height: 1.8;
+  }
+
+  .identity-ar {
+    font-size: 17.5px;
+    line-height: 2;
+    padding-right: 16px;
+  }
+
+  .identity-paths {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .identity-path h3 {
+    font-size: 24px;
+  }
+
+  .signature-en {
+    font-size: 19px;
+  }
+
+  .signature-ar {
+    font-size: 21px;
+  }
+
+  .identity-footer {
+    gap: 10px 22px;
+    font-size: 9px;
+    letter-spacing: .26em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .identity .id-reveal,
+  .identity-line,
+  .identity-plan rect,
+  .identity-plan line,
+  .identity-plan circle,
+  .identity-plan path {
+    transition-duration: .01s;
+    transition-delay: 0s;
+  }
 }
