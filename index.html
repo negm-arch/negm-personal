@@ -181,167 +181,129 @@
          HERO
     ======================================================== -->
 
-    <section id="home" class="hero section">
+<section class="hero" id="home">
 
-      <div class="hero-world">
+  <!-- architectural environment -->
+  <div class="hero-world">
 
-        <!-- Architectural environment -->
-        <div class="architecture-field">
+    <div class="hero-grid"></div>
 
-          <div class="tower tower-a"></div>
-          <div class="tower tower-b"></div>
-          <div class="tower tower-c"></div>
+    <div class="hero-plane plane-1"></div>
+    <div class="hero-plane plane-2"></div>
+    <div class="hero-plane plane-3"></div>
+    <div class="hero-plane plane-4"></div>
 
-          <div class="floor-plan plan-a"></div>
-          <div class="floor-plan plan-b"></div>
-          <div class="floor-plan plan-c"></div>
+    <!-- architectural drawing -->
+    <svg class="hero-drawing" viewBox="0 0 1200 900" aria-hidden="true">
+      <g>
+        <rect x="90" y="130" width="430" height="560"/>
+        <rect x="155" y="190" width="300" height="430"/>
+        <line x1="90" y1="130" x2="455" y2="690"/>
+        <line x1="520" y1="130" x2="155" y2="690"/>
+        <line x1="40" y1="690" x2="580" y2="690"/>
+        <line x1="90" y1="95" x2="520" y2="95"/>
+      </g>
+    </svg>
 
-          <div class="blue-orbit"></div>
+    <!-- blue energy -->
+    <div class="hero-light hero-light-1"></div>
+    <div class="hero-light hero-light-2"></div>
 
-        </div>
+    <!-- main visual -->
+    <div class="hero-portrait">
+      <div class="portrait-frame"></div>
 
+      <img
+        src="images/hero.jpg"
+        alt="Ahmed Fareed architectural work"
+      />
 
-        <!-- Central architectural object -->
-        <div class="hero-structure">
+      <div class="portrait-glow"></div>
+    </div>
 
-          <div class="structure-plane plane-left"></div>
-          <div class="structure-plane plane-center"></div>
-          <div class="structure-plane plane-right"></div>
+    <!-- left identity -->
+    <div class="hero-identity">
 
-          <div class="structure-glass"></div>
+      <span class="hero-small">AHMED</span>
 
-        </div>
+      <h1>FAREED</h1>
 
+      <div class="hero-rule"></div>
 
-        <!-- Blue light -->
-        <div class="hero-beam"></div>
+      <span class="hero-role">
+        ARCHITECTURE STUDENT
+      </span>
 
-
-        <!-- Main typography -->
-        <div class="hero-type">
-
-          <div class="hero-small-name">
-            AHMED
-          </div>
-
-          <h1>
-            FAREED
-          </h1>
-
-          <div class="hero-line">
-            <span></span>
-            <p>ARCHITECTURE STUDENT</p>
-            <span></span>
-          </div>
-
-          <div class="hero-fields">
-            <span>DESIGN</span>
-            <b>/</b>
-            <span>DIGITAL</span>
-            <b>/</b>
-            <span>CODE</span>
-            <b>/</b>
-            <span>AI</span>
-          </div>
-
-        </div>
-
-
-        <!-- About panel -->
-        <aside class="hero-about">
-
-          <small>ABOUT ME</small>
-
-          <h2>
-            MORE THAN
-            <br>
-            AN <strong>ARCHITECT</strong>
-          </h2>
-
-          <p>
-            I’m Ahmed Fareed, also known as NEGM.
-            An architecture student exploring design,
-            technology, digital creation and artificial intelligence.
-          </p>
-
-          <div class="about-rule"></div>
-
-          <span class="about-quote">
-            I BUILD IDEAS.
-          </span>
-
-        </aside>
-
-
-        <!-- Capabilities -->
-        <div class="capabilities">
-
-          <div class="capability">
-            <span class="cap-icon cube"></span>
-            <small>ARCHITECTURE</small>
-          </div>
-
-          <div class="capability">
-            <span class="cap-icon screen"></span>
-            <small>DIGITAL DESIGN</small>
-          </div>
-
-          <div class="capability">
-            <span class="cap-icon code"></span>
-            <small>DEVELOPMENT</small>
-          </div>
-
-          <div class="capability">
-            <span class="cap-icon brain"></span>
-            <small>ARTIFICIAL INTELLIGENCE</small>
-          </div>
-
-        </div>
-
-
-        <!-- Scroll -->
-        <div class="scroll-indicator">
-          <div class="scroll-circle">
-            <span></span>
-          </div>
-
-          <span>SCROLL<br>DOWN</span>
-        </div>
-
-
-        <!-- Pagination -->
-        <div class="pagination">
-          <strong>01</strong>
-          <span>/ 04</span>
-
-          <i></i>
-
-          <button aria-label="Previous">‹</button>
-          <button aria-label="Next">›</button>
-        </div>
-
-
-        <!-- Technical data -->
-        <div class="coordinates">
-          <span class="cross">+</span>
-
-          <div>
-            <span>31.2001° N</span>
-            <span>29.9187° E</span>
-          </div>
-        </div>
-
-        <div class="technical-label label-one">
-          NEGM_ARCH
-        </div>
-
-        <div class="technical-label label-two">
-          SYSTEM / 01
-        </div>
-
+      <div class="hero-tags">
+        DESIGN / DIGITAL / CODE / AI
       </div>
 
-    </section>
+    </div>
+
+    <!-- right statement -->
+    <div class="hero-about">
+
+      <span class="about-index">SYSTEM / 01</span>
+
+      <span class="about-label">ABOUT ME</span>
+
+      <h2>
+        MORE THAN<br>
+        AN <span>ARCHITECT</span>
+      </h2>
+
+      <p>
+        I'm Ahmed Fareed, also known as NEGM.
+        An architecture student exploring design,
+        technology, digital creation and artificial
+        intelligence.
+      </p>
+
+      <div class="about-line"></div>
+
+      <strong>I BUILD IDEAS.</strong>
+
+    </div>
+
+    <!-- technical information -->
+    <div class="hero-tech tech-left">
+      31.2001° N<br>
+      29.9187° E
+    </div>
+
+    <div class="hero-tech tech-right">
+      NEGM / ARCH<br>
+      SYSTEM 01
+    </div>
+
+  </div>
+
+  <!-- bottom navigation -->
+  <div class="hero-bottom">
+
+    <div class="scroll-label">
+      <span>01</span>
+      <small>SCROLL<br>DOWN</small>
+    </div>
+
+    <div class="hero-fields">
+      <span>◇ ARCHITECTURE</span>
+      <span>□ DIGITAL DESIGN</span>
+      <span>⌘ DEVELOPMENT</span>
+      <span>○ ARTIFICIAL INTELLIGENCE</span>
+    </div>
+
+    <div class="hero-counter">
+      01 <small>/ 04</small>
+    </div>
+
+    <button class="hero-next" aria-label="Next section">
+      →
+    </button>
+
+  </div>
+
+</section>
 
 
     <!-- =======================================================

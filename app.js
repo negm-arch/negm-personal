@@ -216,11 +216,70 @@ document.querySelectorAll(".project").forEach((project) => {
 
 
 /* =========================================================
+   HERO CAMERA / PARALLAX
+========================================================= */
+
+const heroWorld = document.querySelector(".hero-world");
+
+let heroTargetX = 0;
+let heroTargetY = 0;
+let heroCurrentX = 0;
+let heroCurrentY = 0;
+
+window.addEventListener("mousemove", (event) => {
+
+  heroTargetX =
+    (event.clientX / window.innerWidth - .5) * 2;
+
+  heroTargetY =
+    (event.clientY / window.innerHeight - .5) * 2;
+
+});
+
+window.addEventListener("touchmove", (event) => {
+
+  const touch = event.touches[0];
+
+  if (!touch) return;
+
+  heroTargetX =
+    (touch.clientX / window.innerWidth - .5) * 2;
+
+  heroTargetY =
+    (touch.clientY / window.innerHeight - .5) * 2;
+
+}, { passive: true });
+
+function animateHeroCamera() {
+
+  heroCurrentX +=
+    (heroTargetX - heroCurrentX) * .045;
+
+  heroCurrentY +=
+    (heroTargetY - heroCurrentY) * .045;
+
+  heroWorld?.style.setProperty(
+    "--mx",
+    `${heroCurrentX * 18}px`
+  );
+
+  heroWorld?.style.setProperty(
+    "--my",
+    `${heroCurrentY * 12}px`
+  );
+
+  requestAnimationFrame(animateHeroCamera);
+}
+
+animateHeroCamera();
+
+
+/* =========================================================
    SCROLL BUTTON
 ========================================================= */
 
 document.querySelector(
-  ".scroll-indicator"
+  ".hero-next"
 )?.addEventListener("click", () => {
 
   document.querySelector("#about")
