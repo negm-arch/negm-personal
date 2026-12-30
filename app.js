@@ -368,3 +368,88 @@ if (identitySection) {
     requestAnimationFrame(animateIdentityCamera);
   })();
 }
+
+/* =========================================================
+   PAGE 03 — WHAT CAN NEGM DO?
+========================================================= */
+
+const canSection = document.querySelector(".can");
+
+if (canSection) {
+  const canBg = canSection.querySelector(".can-bg");
+  const canReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const canObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          canSection.classList.add("active");
+          canObserver.unobserve(canSection);
+        }
+      });
+    },
+    { threshold: 0, rootMargin: '0px 0px -15% 0px' }
+  );
+
+  canObserver.observe(canSection);
+
+  const canRevealObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in");
+          canRevealObserver.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.25 }
+  );
+
+  canSection
+    .querySelectorAll(".can-reveal")
+    .forEach((el) => canRevealObserver.observe(el));
+
+  const canSceneObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in");
+          canSceneObserver.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.3 }
+  );
+
+  canSection
+    .querySelectorAll(".can-scene")
+    .forEach((el) => canSceneObserver.observe(el));
+
+  /* subtle camera drift on the lab background */
+  if (!canReduced) {
+    let canTargetX = 0;
+    let canTargetY = 0;
+    let canCurrentX = 0;
+    let canCurrentY = 0;
+
+    canSection.addEventListener("mousemove", (event) => {
+      canTargetX = (event.clientX / window.innerWidth - 0.5) * 18;
+      canTargetY = (event.clientY / window.innerHeight - 0.5) * 12;
+    });
+
+    canSection.addEventListener("mouseleave", () => {
+      canTargetX = 0;
+      canTargetY = 0;
+    });
+
+    (function animateCanCamera() {
+      canCurrentX += (canTargetX - canCurrentX) * 0.045;
+      canCurrentY += (canTargetY - canCurrentY) * 0.045;
+      if (canBg) {
+        canBg.style.transform =
+          `translate3d(${canCurrentX}px, ${canCurrentY}px, 0) scale(1.03)`;
+      }
+      requestAnimationFrame(animateCanCamera);
+    })();
+  }
+}
