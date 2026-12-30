@@ -54,20 +54,52 @@
 
       <div class="intro-point"></div>
 
-      <div class="blue-beam beam-main"></div>
-      <div class="blue-beam beam-soft"></div>
-
-      <!-- Precise architectural N -->
-      <div class="giant-n" aria-hidden="true">
-        <span class="n-left"></span>
-        <span class="n-diagonal"></span>
-        <span class="n-right"></span>
+      <div class="cinematic-beam" aria-hidden="true">
+        <div class="beam-core"></div>
+        <div class="beam-glow"></div>
+        <div class="beam-haze"></div>
       </div>
 
-      <div class="ghost-n" aria-hidden="true">
-        <span class="n-left"></span>
-        <span class="n-diagonal"></span>
-        <span class="n-right"></span>
+      <!-- ARCHITECTURAL N -->
+      <div class="n-scene" aria-hidden="true">
+
+        <svg class="n-svg" viewBox="0 0 500 700" aria-hidden="true">
+
+          <!-- architectural construction -->
+          <path
+            class="n-guide"
+            d="M100 600 L100 100
+               M100 100 L400 600
+               M400 600 L400 100"
+          />
+
+          <!-- main N -->
+          <path
+            class="n-draw"
+            d="M100 600 L100 100
+               L400 600
+               L400 100"
+          />
+
+          <!-- inner construction -->
+          <path
+            class="n-inner"
+            d="M125 575 L125 145
+               L375 575
+               L375 125"
+          />
+
+          <!-- architectural cross lines -->
+          <path
+            class="n-cross"
+            d="M70 600 L430 600
+               M70 100 L430 100"
+          />
+
+        </svg>
+
+        <div class="n-light-core"></div>
+
       </div>
 
       <!-- N meaning -->
