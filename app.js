@@ -623,3 +623,88 @@ if (impactSection) {
     })();
   }
 }
+
+/* =========================================================
+   PAGE 06 — VIDEO / MEDIA
+========================================================= */
+
+const mediaSection = document.querySelector(".media");
+
+if (mediaSection) {
+  const mediaBg = mediaSection.querySelector(".media-bg");
+  const mediaReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const mediaObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          mediaSection.classList.add("active");
+          mediaObserver.unobserve(mediaSection);
+        }
+      });
+    },
+    { threshold: 0, rootMargin: '0px 0px -15% 0px' }
+  );
+
+  mediaObserver.observe(mediaSection);
+
+  const mediaRevealObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in");
+          mediaRevealObserver.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.25 }
+  );
+
+  mediaSection
+    .querySelectorAll(".media-reveal")
+    .forEach((el) => mediaRevealObserver.observe(el));
+
+  const mediaSceneObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in");
+          mediaSceneObserver.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.3 }
+  );
+
+  mediaSection
+    .querySelectorAll(".media-scene")
+    .forEach((el) => mediaSceneObserver.observe(el));
+
+  /* subtle camera drift on the editing-room background */
+  if (!mediaReduced) {
+    let mediaTargetX = 0;
+    let mediaTargetY = 0;
+    let mediaCurrentX = 0;
+    let mediaCurrentY = 0;
+
+    mediaSection.addEventListener("mousemove", (event) => {
+      mediaTargetX = (event.clientX / window.innerWidth - 0.5) * 18;
+      mediaTargetY = (event.clientY / window.innerHeight - 0.5) * 12;
+    });
+
+    mediaSection.addEventListener("mouseleave", () => {
+      mediaTargetX = 0;
+      mediaTargetY = 0;
+    });
+
+    (function animateMediaCamera() {
+      mediaCurrentX += (mediaTargetX - mediaCurrentX) * 0.045;
+      mediaCurrentY += (mediaTargetY - mediaCurrentY) * 0.045;
+      if (mediaBg) {
+        mediaBg.style.transform =
+          `translate3d(${mediaCurrentX}px, ${mediaCurrentY}px, 0) scale(1.03)`;
+      }
+      requestAnimationFrame(animateMediaCamera);
+    })();
+  }
+}
