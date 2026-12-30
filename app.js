@@ -708,3 +708,43 @@ if (mediaSection) {
     })();
   }
 }
+
+/* =========================================================
+   PAGE 07 — THE FINAL CINEMATIC CLOSING
+========================================================= */
+
+const finalSection = document.querySelector(".final");
+
+if (finalSection) {
+  const finalRevealObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in");
+          finalRevealObserver.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.25 }
+  );
+
+  finalSection
+    .querySelectorAll(".final-reveal")
+    .forEach((el) => finalRevealObserver.observe(el));
+
+  const finalSceneObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in");
+          finalSceneObserver.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.3 }
+  );
+
+  finalSection
+    .querySelectorAll(".final-scene")
+    .forEach((el) => finalSceneObserver.observe(el));
+}
