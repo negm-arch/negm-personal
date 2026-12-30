@@ -538,3 +538,88 @@ if (proofSection) {
     })();
   }
 }
+
+/* =========================================================
+   PAGE 05 — IMPACT / WORK / EDITING
+========================================================= */
+
+const impactSection = document.querySelector(".impact");
+
+if (impactSection) {
+  const impactBg = impactSection.querySelector(".impact-bg");
+  const impactReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const impactObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          impactSection.classList.add("active");
+          impactObserver.unobserve(impactSection);
+        }
+      });
+    },
+    { threshold: 0, rootMargin: '0px 0px -15% 0px' }
+  );
+
+  impactObserver.observe(impactSection);
+
+  const impactRevealObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in");
+          impactRevealObserver.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.25 }
+  );
+
+  impactSection
+    .querySelectorAll(".impact-reveal")
+    .forEach((el) => impactRevealObserver.observe(el));
+
+  const impactSceneObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in");
+          impactSceneObserver.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.3 }
+  );
+
+  impactSection
+    .querySelectorAll(".impact-num, .impact-work, .impact-edit")
+    .forEach((el) => impactSceneObserver.observe(el));
+
+  /* subtle camera drift on the data-space background */
+  if (!impactReduced) {
+    let impactTargetX = 0;
+    let impactTargetY = 0;
+    let impactCurrentX = 0;
+    let impactCurrentY = 0;
+
+    impactSection.addEventListener("mousemove", (event) => {
+      impactTargetX = (event.clientX / window.innerWidth - 0.5) * 18;
+      impactTargetY = (event.clientY / window.innerHeight - 0.5) * 12;
+    });
+
+    impactSection.addEventListener("mouseleave", () => {
+      impactTargetX = 0;
+      impactTargetY = 0;
+    });
+
+    (function animateImpactCamera() {
+      impactCurrentX += (impactTargetX - impactCurrentX) * 0.045;
+      impactCurrentY += (impactTargetY - impactCurrentY) * 0.045;
+      if (impactBg) {
+        impactBg.style.transform =
+          `translate3d(${impactCurrentX}px, ${impactCurrentY}px, 0) scale(1.03)`;
+      }
+      requestAnimationFrame(animateImpactCamera);
+    })();
+  }
+}
